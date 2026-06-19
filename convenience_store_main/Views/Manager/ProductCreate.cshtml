@@ -1,0 +1,98 @@
+﻿@model convenience_store_main.Models.product
+
+@{
+    ViewBag.Title = "Thêm sản phẩm mới";
+    Layout = "~/Views/Shared/_ManagerLayout.cshtml";
+}
+
+<style>
+    .btn-cyan-outline {
+        color: #17a2b8;
+        border: 1px solid #17a2b8;
+        background-color: white;
+        font-weight: 500;
+        transition: 0.2s;
+    }
+
+        .btn-cyan-outline:hover {
+            background-color: #17a2b8;
+            color: white;
+            text-decoration: none;
+        }
+</style>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 bg-white">
+        <h6 class="m-0 font-weight-bold text-primary">Thêm sản phẩm mới</h6>
+    </div>
+    <div class="card-body">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="font-weight-bold">Mã sản phẩm <span class="text-danger">*</span></label>
+                            @Html.EditorFor(model => model.code_product, new { htmlAttributes = new { @class = "form-control", required = "required" } })
+                            @Html.ValidationMessageFor(model => model.code_product, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="font-weight-bold">Tên sản phẩm <span class="text-danger">*</span></label>
+                            @Html.EditorFor(model => model.tag, new { htmlAttributes = new { @class = "form-control", required = "required" } })
+                            @Html.ValidationMessageFor(model => model.tag, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="font-weight-bold">Giá vốn</label>
+                            @Html.EditorFor(model => model.cost_price, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="font-weight-bold">Giá bán</label>
+                            @Html.EditorFor(model => model.sale_price, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="font-weight-bold">Danh mục</label>
+                            @Html.DropDownListFor(m => m.id_category, (IEnumerable<SelectListItem>)ViewBag.Categories, "Chọn danh mục", new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="font-weight-bold">Đơn vị tính</label>
+                            @Html.DropDownListFor(m => m.id_unit, (IEnumerable<SelectListItem>)ViewBag.Units, "Chọn đơn vị", new { @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group mt-3">
+                    <label class="font-weight-bold">Mô tả</label>
+                    @Html.TextAreaFor(model => model.descriptions, new { @class = "form-control", rows = "3" })
+                </div>
+
+                <hr />
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success px-4" style="background-color:#17a2b8; border:none;">
+                        <i class="fas fa-save"></i> Lưu lại
+                    </button>
+                    <a href="@Url.Action("ProductList")" class="btn btn-secondary px-4 ml-2">Hủy bỏ</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>

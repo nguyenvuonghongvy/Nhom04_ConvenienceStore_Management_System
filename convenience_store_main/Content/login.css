@@ -1,0 +1,201 @@
+﻿/* ====== Tổng thể ====== */
+body {
+    background: linear-gradient(to bottom, #d9f7ff, #f8fdff);
+    font-family: "Segoe UI", sans-serif;
+    margin: 0;
+}
+
+/* ====== Ẩn các thành phần không cần thiết ====== */
+a[href*="Cart"],
+a[href*="GioHang"],
+.nav-link[title="Giỏ hàng"],
+.nav-link[title="Kho hàng"],
+.nav-link[title="Sản phẩm"],
+input[type="search"],
+button.btn.btn-outline-secondary,
+a[href*="Search"],
+a[href*="Product"],
+a[href*="Warehouse"] {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* ====== Bố cục chính ====== */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.login-card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 360px;
+    padding: 35px 28px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .login-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+    }
+
+/* ====== Header ====== */
+.login-logo {
+    width: 75px;
+    display: block;
+    margin: 0 auto 12px auto;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+    .login-header h2 {
+        color: #00b7c7;
+        font-weight: 700;
+        font-size: 22px;
+        margin-bottom: 6px;
+    }
+
+    .login-header p {
+        color: #666;
+        font-size: 14px;
+        margin: 0;
+    }
+
+/* ====== Form ====== */
+.login-form .form-group {
+    margin-bottom: 16px;
+}
+
+.login-form label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.login-form .form-control {
+    width: 100%;
+    border: 1px solid #d7ebf2;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+    transition: all 0.25s ease;
+    box-sizing: border-box;
+}
+
+    .login-form .form-control:focus {
+        border-color: #00b7c7;
+        box-shadow: 0 0 0 3px rgba(0, 183, 199, 0.15);
+        outline: none;
+    }
+
+/* ====== Hiển thị mật khẩu ====== */
+.password-wrapper {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #aaa;
+    font-size: 17px;
+    transition: color 0.2s ease;
+}
+
+    .toggle-password:hover {
+        color: #00b7c7;
+    }
+
+/* ====== Check + Quên mật khẩu ====== */
+.form-check {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+}
+
+    .form-check a {
+        color: #00a6b3;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+.form-check-label {
+    font-size: 13px;
+    color: #555;
+}
+
+.forgot-link {
+    font-size: 13px;
+    color: #00a6b3;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+    .forgot-link:hover {
+        text-decoration: underline;
+    }
+
+/* ====== Nút đăng nhập ====== */
+.btn-login {
+    background-color: #00b7c7;
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 15px;
+    width: 100%;
+    margin-top: 18px;
+    transition: all 0.3s ease;
+}
+
+input {
+    max-width: 330px;
+}
+
+.btn-login:hover {
+    background-color: #0099a9;
+}
+
+/* ====== Link đăng ký ====== */
+.signup-link {
+    margin-top: 20px;
+    color: #555;
+    text-align: center;
+    font-size: 13.5px;
+}
+
+    .signup-link a {
+        color: #00a6b3;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+/* ====== Responsive ====== */
+@media (max-width: 576px) {
+    .login-card {
+        padding: 25px 18px;
+        max-width: 90%;
+    }
+
+    .login-header h2 {
+        font-size: 19px;
+    }
+}

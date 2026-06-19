@@ -1,0 +1,68 @@
+﻿@model System.Data.DataRow
+
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/details-product.css" rel="stylesheet" />
+
+@if (Model != null)
+{
+    <div class="product-card card mb-5 shadow-sm">
+        <div class="row g-0">
+            <div class="col-md-5 col-sm-12">
+                @{
+                    var imgPath = Model["image"] != DBNull.Value && !string.IsNullOrEmpty(Model["image"].ToString())
+                                  ? Url.Content(Model["image"].ToString())
+                                  : Url.Content("~/Images/1_caphesuahighland.jpg");
+                }
+                <img src="@imgPath" class="img-fluid rounded-start" alt="@Model["tag"]" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="col-md-7 col-sm-12">
+                <div class="card-body">
+                    <h3 class="card-title mb-3">@Model["tag"]</h3>
+                    <div class="row mb-2">
+                        <div class="col-12"><strong>Danh mục:</strong> @Model["category_name"]</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-12"><strong>Đơn vị:</strong> @Model["unit_name"]</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-12"><strong>Mã sản phẩm:</strong> @Model["code_product"]</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-12"><strong>SKU:</strong> @Model["sku"]</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-12"><strong>Thương hiệu:</strong> @Model["brand"]</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-12"><strong>Giá bán:</strong> @(Model["sale_price"] != DBNull.Value ? String.Format("{0:N0} VNĐ", Model["sale_price"]) : "N/A")</div>
+                    </div>
+                    <p><strong>Trạng thái:</strong> @(Convert.ToBoolean(Model["actived"]) ? "Đang hoạt động" : "Ngưng hoạt động")</p>
+                    <p><strong>Ngày tạo:</strong> @(Model["created_at"] != DBNull.Value ? Convert.ToDateTime(Model["created_at"]).ToString("dd/MM/yyyy HH:mm") : "N/A")</p>
+                    <p><strong>Ngày cập nhật:</strong> @(Model["updated_at"] != DBNull.Value ? Convert.ToDateTime(Model["updated_at"]).ToString("dd/MM/yyyy HH:mm") : "N/A")</p>
+                    <p><strong>Mô tả:</strong> @Model["descriptions"]</p>
+
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+                        @using (Html.BeginForm("AddToCart", "Cart", FormMethod.Get))
+                        {
+                            <input type="hidden" name="id" value="@Model["id"]" />
+                            <input type="hidden" name="tag" value="@Model["tag"]" />
+                            <input type="hidden" name="sale_price" value="@Model["sale_price"]" />
+                            <input type="hidden" name="image" value="@Model["image"]" />
+                            <button type="submit" class="btn btn-addcart">Thêm vào giỏ hàng</button>
+                        }
+                        <a href="@Url.Action("Index", "Product")" class="btn btn-back">Quay lại</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <p>Không tìm thấy sản phẩm.</p>
+}

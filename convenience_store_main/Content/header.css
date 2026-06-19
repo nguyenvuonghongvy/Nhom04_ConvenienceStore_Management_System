@@ -1,0 +1,22 @@
+﻿/* Badge hiển thị số lượng giỏ hàng */
+#cartCountBadge {
+    position: absolute;
+    top: -10px;
+    right: 3px;
+    background: #ff3b30;
+    color: #fff;
+    font-size: 12px;
+    padding: 1px 6px;
+    border-radius: 50%;
+    min-width: 18px;
+    text-align: center;
+    line-height: 18px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* Bao icon giỏ hàng để badge định vị đúng */
+.cart-icon-wrapper {
+    position: relative;
+    display: inline-block;
+}

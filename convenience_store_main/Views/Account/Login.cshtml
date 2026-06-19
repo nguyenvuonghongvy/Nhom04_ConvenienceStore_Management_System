@@ -1,0 +1,73 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập tài khoản";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/login.css" rel="stylesheet" />
+@if (TempData["SuccessLogin"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessLogin"]
+    </div>
+}
+
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <img src="~/Images/other/logo.jpg" alt="H2O Logo" class="login-logo">
+            <h2>ĐĂNG NHẬP TÀI KHOẢN</h2>
+            <p>Chào mừng bạn quay lại với H2O Việt Nam</p>
+        </div>
+
+        @using (Html.BeginForm("Login", "Account", FormMethod.Post, new { @class = "login-form" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                @Html.Label("Tên tài khoản", new { @class = "control-label" })
+                @Html.TextBox("username", null, new { @class = "form-control", placeholder = "Nhập tên tài khoản" })
+            </div>
+
+            <div class="form-group">
+                @Html.Label("Mật khẩu", new { @class = "control-label" })
+                <div class="password-wrapper">
+                    @Html.Password("password", null, new { @class = "form-control", placeholder = "Nhập mật khẩu", id = "passwordInput" })
+                    <span class="toggle-password" onclick="togglePassword()">
+                        <i class="fa fa-eye" id="toggleIcon"></i>
+                    </span>
+                </div>
+            </div>
+
+            <div class="form-check">
+                <label class="form-check-label">
+                    @Html.CheckBox("rememberMe", false) Ghi nhớ tài khoản
+                </label>
+            </div>
+
+            <div class="form-group text-center">
+                <input type="submit" value="Đăng nhập" class="btn btn-login" />
+            </div>
+
+            <div class="signup-link">
+                Chưa có tài khoản? <a href="@Url.Action("Register","Account")">Đăng ký ngay</a>
+            </div>
+
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        }
+    </div>
+</div>
+
+<script>
+    function togglePassword() {
+        const passwordInput = document.getElementById("passwordInput");
+        const toggleIcon = document.getElementById("toggleIcon");
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            toggleIcon.classList.replace("fa-eye", "fa-eye-slash");
+        } else {
+            passwordInput.type = "password";
+            toggleIcon.classList.replace("fa-eye-slash", "fa-eye");
+        }
+    }
+</script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">

@@ -1,0 +1,50 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đăng nhập Quản lý</title>
+
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link hidden href="~/Content/admin-login.css" rel="stylesheet" />
+</head>
+@if (!ViewData.ModelState.IsValid)
+{
+    <span class="text-danger">
+        @Html.ValidationSummary()
+    </span>
+}
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-title">
+            Đăng nhập Quản lý - H2O
+        </div>
+
+        @using (Html.BeginForm("Login", "Manager", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                <label for="username">Tên đăng nhập</label>
+                <input type="text" name="username" class="form-control" placeholder="Nhập tên đăng nhập..." required />
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mật khẩu</label>
+                <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu..." required />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-login">Đăng nhập</button>
+
+        }
+    </div>
+</body>
+</html>
+

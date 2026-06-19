@@ -1,0 +1,26 @@
+﻿@{ Layout = null; }
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/Content/admin.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">H2O Admin</div>
+        <a href="@Url.Action("Dashboard","Admin")"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="@Url.Action("UserList","Admin")"><i class="fas fa-users-cog"></i> Quản lý Tài khoản</a>
+    </div>
+    <div class="header">
+        <h2>Hệ thống Quản trị</h2>
+        <span style="font-weight: bold; color: #00b7c7;">Hello, @Session["Username"]</span>
+        <div class="logout"><a href="@Url.Action("Logout","Admin")">Logout</a></div>
+    </div>
+    <div class="content">@RenderBody()</div>
+    <script src="~/Scripts/admin-layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+﻿@model IEnumerable<convenience_store_main.Models.customer>
+@{
+    ViewBag.Title = "Danh sách Khách hàng";
+    Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+
+    bool canCreate = ViewBag.CanCreate ?? false;
+    bool canUpdate = ViewBag.CanUpdate ?? false;
+    bool canDelete = ViewBag.CanDelete ?? false;
+    bool canDetail = ViewBag.CanDetail ?? false;
+    bool canViewLoyalty = ViewBag.CanViewLoyalty ?? false;
+}
+<style>
+    .btn-cyan-outline {
+        color: #17a2b8;
+        border: 1px solid #17a2b8;
+        background-color: white;
+        transition: 0.2s;
+        font-weight: 500;
+    }
+
+        .btn-cyan-outline:hover {
+            background-color: #17a2b8;
+            color: white;
+            text-decoration: none;
+        }
+</style>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 bg-white d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">Danh sách Khách hàng</h6>
+        @if (canCreate)
+        {<a href="@Url.Action("CustomerCreate", "Employee")" class="btn btn-sm btn-cyan-outline"><i class="fas fa-plus"></i> Thêm mới</a>}
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover" width="100%" cellspacing="0">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Mã KH</th>
+                        <th>Họ tên</th>
+                        <th>SĐT</th>
+                        @if (canViewLoyalty)
+                        {
+                            <th class="text-center">Điểm</th>
+}
+                        <th class="text-center">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.code_customers</td>
+                            <td class="font-weight-bold">@item.full_name</td>
+                            <td>@item.phone</td>
+                            @if (canViewLoyalty)
+                            {
+                                <td class="text-center text-success font-weight-bold">@item.loyalty_points</td>
+}
+                            <td class="text-center">
+                                @if (canDetail)
+                                {<a href="@Url.Action("CustomerDetail", new { id = item.id })" class="btn btn-sm btn-cyan-outline mx-1">Chi tiết</a>}
+                                @if (canUpdate)
+                                {<a href="@Url.Action("CustomerEdit", new { id = item.id })" class="btn btn-sm btn-cyan-outline mx-1">Sửa</a>}
+                                @if (canDelete)
+                                {<a href="@Url.Action("CustomerDelete", new { id = item.id })" class="btn btn-sm btn-cyan-outline mx-1" onclick="return confirm('Xóa khách hàng?');">Xóa</a>}
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

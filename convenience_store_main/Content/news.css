@@ -1,0 +1,91 @@
+﻿.news-wrapper {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.news-row {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    padding: 20px;
+    margin-bottom: 30px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+    .news-row:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .news-row img {
+        width: 220px;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 10px;
+        flex-shrink: 0;
+    }
+
+.news-info h3 {
+    color: #00b7c7;
+    font-weight: 700;
+    font-size: 18px;
+    margin: 0 0 8px 0;
+}
+
+.news-date {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.news-desc {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5em; /* 3–4 dòng */
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+    .pagination a, .pagination span {
+        display: inline-block;
+        padding: 8px 14px;
+        margin: 0 5px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: #00b7c7;
+        border: 1px solid #00b7c7;
+        transition: all 0.3s;
+    }
+
+        .pagination a:hover {
+            background-color: #00b7c7;
+            color: #fff;
+        }
+
+    .pagination .active {
+        background-color: #00b7c7;
+        color: #fff;
+        border-color: #00b7c7;
+    }
+
+@media (max-width: 767px) {
+    .news-row {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+        .news-row img {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+        }
+}

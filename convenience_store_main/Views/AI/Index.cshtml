@@ -1,0 +1,35 @@
+﻿@{
+    ViewBag.Title = "Trợ lý ảo H2O";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="~/Content/ai-index.css">
+
+<div class="chat-wrapper">
+    <div class="chat-container">
+        <div class="chat-header">
+            <i class="bi bi-robot" style="font-size: 1.5rem;"></i>
+            <span>Trợ lý H2O (AI)</span>
+        </div>
+
+        <div id="chatBox" class="chat-box">
+            <div class="message bot">
+                👋 Xin chào! Mình là H2O Bot.<br>
+                Bạn cần tìm đồ ăn vặt, nước uống hay gợi ý món ngon hôm nay?
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text"
+                   id="userMsg"
+                   placeholder="Nhập câu hỏi... (vd: Có gì ăn sáng?)"
+                   autocomplete="off">
+
+            <button class="btn-send-custom" onclick="sendMsg()" title="Gửi tin nhắn">
+                <i class="bi bi-send-fill"></i>
+            </button>
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/ai-scripts.js"></script>

@@ -1,0 +1,144 @@
+﻿@model convenience_store_main.Models.product
+
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+    Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+
+    //// Tính toán số lượng tồn kho
+    //int currentStock = 0;
+    //if (Model.inventories != null && Model.inventories.Any())
+    //{
+    //    currentStock = Model.inventories.Sum(x => x.quantity);
+    //}
+}
+
+<style>
+    /* 1. Style nút Cyan Outline (Giống nút Logout) */
+    .btn-cyan-outline {
+        color: #17a2b8; /* Màu Cyan chủ đạo */
+        border: 1px solid #17a2b8;
+        background-color: white;
+        transition: all 0.2s ease;
+        font-weight: 500;
+        padding: 6px 20px; /* Tăng padding chút cho đẹp */
+    }
+
+        .btn-cyan-outline:hover {
+            background-color: #17a2b8;
+            color: white;
+            text-decoration: none;
+        }
+
+    /* 2. Style Bảng: Chuyển hàng xám thành Cyan nhạt */
+    /* Màu nền cho hàng lẻ (zebra striping) */
+    .table-striped tbody tr:nth-of-type(odd) {
+        background-color: rgba(23, 162, 184, 0.08) !important; /* Cyan rất nhạt (độ trong suốt 8%) */
+    }
+
+    /* Màu nền khi di chuột vào hàng */
+    .table-hover tbody tr:hover {
+        background-color: rgba(23, 162, 184, 0.2) !important; /* Cyan đậm hơn chút */
+    }
+
+    /* Màu tiêu đề cột bên trái */
+    .table-detail th {
+        color: #17a2b8; /* Chữ tiêu đề màu Cyan */
+        width: 30%;
+        vertical-align: middle;
+    }
+</style>
+
+<div class="card shadow mb-4">
+    @*<div class="card-header py-3 d-flex justify-content-between align-items-center bg-white">
+        <h6 class="m-0 font-weight-bold text-info">Chi tiết: @Model.tag</h6>
+        <span class="badge @(currentStock > 0 ? "badge-success" : "badge-secondary")" style="font-size: 1em;">
+            @(currentStock > 0 ? "Còn hàng" : "Hết hàng")
+        </span>
+    </div>*@
+
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4 text-center">
+                <div class="p-3 border rounded" style="background-color: #f8f9fa;">
+                    @if (!string.IsNullOrEmpty(Model.image))
+                    {
+                        <img src="@Url.Content( Model.image)"
+                             class="img-fluid rounded"
+                             style="max-height: 350px; width: auto; object-fit: contain;"
+                             alt="@Model.tag"
+                             onerror="this.src='https://via.placeholder.com/300?text=No+Image';" />
+                    }
+                    else
+                    {
+                        <div class="text-secondary py-5">
+                            <div class="mb-3" style="font-size: 3rem;">📷</div>
+                            <span>Chưa có hình ảnh</span>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <h3 class="font-weight-bold text-dark mb-3">@Model.tag</h3>
+
+                <table class="table table-striped table-hover table-detail">
+                    <tbody>
+                        <tr>
+                            <th>Mã sản phẩm (SKU):</th>
+                            <td>@Model.sku</td>
+                        </tr>
+                        <tr>
+                            <th>Mã vạch (Barcode):</th>
+                            <td>@Model.code_product</td>
+                        </tr>
+                        <tr>
+                            <th>Thương hiệu:</th>
+                            <td>@(Model.brand ?? "Chưa cập nhật")</td>
+                        </tr>
+                        <tr>
+                            <th>Đơn vị tính:</th>
+                            <td>@(Model.unit != null ? Model.unit.tag : "N/A")</td>
+                        </tr>
+                        @*<tr>
+                            <th>Số lượng tồn kho:</th>
+                            <td class="font-weight-bold text-dark">@currentStock</td>
+                        </tr>*@
+                        <tr>
+                            <th>Giá bán:</th>
+                            <td class="text-danger font-weight-bold h4">
+                                @string.Format("{0:N0} đ", Model.sale_price)
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Giá vốn:</th>
+                            <td>@string.Format("{0:N0} đ", Model.cost_price)</td>
+                        </tr>
+                        <tr>
+                            <th>Mô tả:</th>
+                            <td>
+                                @if (!string.IsNullOrEmpty(Model.descriptions))
+                                {
+                                    @Model.descriptions
+                                }
+                                else
+                                {
+                                    <em class="text-muted">Không có mô tả chi tiết.</em>
+                                }
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Ngày tạo:</th>
+                            <td>@(Model.created_at.HasValue ? Model.created_at.Value.ToString("dd/MM/yyyy HH:mm") : "")</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="mt-4">
+                    <a href="@Url.Action("ProductList")" class="btn btn-cyan-outline">
+                        <i class="fas fa-arrow-left"></i> Quay lại danh sách
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

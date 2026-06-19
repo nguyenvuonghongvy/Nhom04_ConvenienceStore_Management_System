@@ -1,0 +1,127 @@
+@model IEnumerable<convenience_store.Controllers.ReportStockViewModel>
+
+@{
+    ViewBag.Title = "Báo cáo tồn kho";
+    Layout = "~/Views/Shared/_CashierLayout.cshtml";
+}
+
+<style>
+    .status-badge {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9em;
+        color: white;
+        display: inline-block;
+        min-width: 90px;
+        text-align: center;
+    }
+
+    .bg-good {
+        background-color: #28a745;
+    }
+
+    .bg-warning {
+        background-color: #ffc107;
+        color: #212529;
+    }
+
+    .bg-danger {
+        background-color: #dc3545;
+    }
+
+    /* Style thanh tìm kiếm */
+    .search-bar {
+        max-width: 400px;
+    }
+
+    .btn-search {
+        background-color: #00b7c7;
+        border: 1px solid #00b7c7;
+        color: white;
+    }
+
+        .btn-search:hover {
+            background-color: #0099a8;
+            color: white;
+        }
+</style>
+
+<h2 class="mb-4 text-primary font-weight-bold">Báo cáo tồn kho hiện tại</h2>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+
+        <div class="mb-3">
+            @using (Html.BeginForm("ReportStock", "Cashier", FormMethod.Get, new { @class = "d-flex gap-2" }))
+            {
+                <div class="input-group search-bar">
+                    <input type="text" name="search" value="@ViewBag.SearchTerm"
+                           class="form-control"
+                           placeholder="Nhập tên sản phẩm hoặc mã SKU..." autocomplete="off">
+                    <div class="input-group-append">
+                        <button class="btn btn-search" type="submit">
+                            <i class="fas fa-search"></i> Tìm kiếm
+                        </button>
+                    </div>
+                </div>
+
+                if (!string.IsNullOrEmpty(ViewBag.SearchTerm))
+                {
+                    <a href="@Url.Action("ReportStock", "Cashier")" class="btn btn-secondary">Hủy lọc</a>
+                }
+            }
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover">
+                <thead class="bg-primary text-white">
+                    <tr>
+                        <th>Mã SP</th>
+                        <th>Tên sản phẩm</th>
+                        <th>SKU</th>
+                        <th class="text-center">Tổng tồn</th>
+                        <th class="text-center">Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+                                <td class="font-weight-bold">@item.Name</td>
+                                <td>@item.Sku</td>
+                                <td class="text-center font-weight-bold" style="font-size:1.1em">@item.Quantity</td>
+                                <td class="text-center">
+                                    @if (item.Quantity > 50)
+                                    {
+                                        <span class="status-badge bg-good">Ổn định</span>
+                                    }
+                                    else if (item.Quantity > 0)
+                                    {
+                                        <span class="status-badge bg-warning">Sắp hết</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-badge bg-danger">Hết hàng</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted">
+                                <i class="fas fa-search fa-2x mb-3"></i><br>
+                                Không tìm thấy sản phẩm nào.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

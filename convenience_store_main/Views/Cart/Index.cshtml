@@ -1,0 +1,139 @@
+﻿@model List<convenience_store_main.Models.Cart>
+@{
+    ViewBag.Title = "Giỏ hàng";
+    decimal total = Model?.Sum(i => i.Total) ?? 0;
+}
+<link href="~/Content/cart.css" rel="stylesheet" />
+<script src="~/Scripts/cart.js"></script>
+<!-- Font Awesome (icon) -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+<div class="container my-5">
+    <h2 class="text-center text-uppercase mb-4" style="color:#00b7c7; font-weight:bold;">Giỏ hàng của bạn</h2>
+    @if (TempData["SuccessCart"] != null)
+    {
+        <div class="alert alert-success text-center">
+            @TempData["SuccessCart"]
+        </div>
+    }
+
+    @*@if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger text-center">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (TempData["Warning"] != null)
+    {
+        <div class="alert alert-warning text-center">
+            @TempData["Warning"]
+        </div>
+    }*@
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert text-center" style="background-color:#e0f7fa; color:#007b8f; border:1px solid #00b7c7;">
+            <h5>Giỏ hàng của bạn đang trống.</h5>
+            <a href="@Url.Action("Index", "Product")" class="btn btn-main mt-3">Tiếp tục mua sắm</a>
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover align-middle shadow-sm">
+            <thead style="background-color:#00b7c7; color:white;" class="text-center">
+                <tr>
+                    <th>Hình ảnh</th>
+                    <th>Sản phẩm</th>
+                    <th>Giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td style="width:120px;">
+                            <img src="@Url.Content(item.Image ?? "~/Images/products/1_caphesuahighland.jpg")"
+                                 alt="@item.ProductName"
+                                 class="img-fluid rounded"
+                                 style="max-height:100px; border:2px solid #00b7c7;">
+                        </td>
+                        <td>@item.ProductName</td>
+                        <td class="text-right text-primary">@String.Format("{0:N0} ₫", item.Price)</td>
+                        <td class="text-center" style="width:130px;">
+                            <form action="@Url.Action("UpdateQuantity", "Cart")" method="post" class="d-flex justify-content-center">
+                                <input type="hidden" name="id" value="@item.ProductId" />
+                                <input type="number" name="quantity" value="@item.Quantity" min="1"
+                                       class="form-control form-control-sm text-center border-main"
+                                       style="width:60px;" />
+                                <button type="submit" class="btn btn-outline-main btn-sm ml-2" title="Cập nhật">
+                                    <i class="fa fa-sync"></i>
+                                </button>
+                            </form>
+                        </td>
+                        <td class="text-right text-danger font-weight-bold">@String.Format("{0:N0} ₫", item.Total)</td>
+                        <td class="text-center">
+                            <button type="button" class="btn btn-outline-main"
+                                    onclick="openDeleteModal(@item.ProductId)">
+                                <i class="fa fa-trash"></i> Xóa
+                            </button>
+                            <a href="@Url.Action("Details", "Product", new { id = item.ProductId })"
+                               class="btn-view-details">
+                                <i class="fa fa-eye"></i> Xem chi tiết
+                            </a>
+
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <h4 class="text-main font-weight-bold">Tổng cộng: @String.Format("{0:N0} ₫", total)</h4>
+        <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap">
+            <button type="button" class="btn btn-outline-main" onclick="openClearModal()">
+                <i class="fa fa-trash-alt"></i> Xóa toàn bộ
+            </button>
+
+
+            <a href="@Url.Action("Index", "Product")" class="btn btn-main mt-3">← Tiếp tục mua sắm</a>
+
+            <div class="text-right mt-3">
+                <a href="@Url.Action("Checkout", "Cart")" class="btn btn-success-main btn-lg mt-2">
+                    <i class="fa fa-credit-card"></i> Thanh toán
+                </a>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- ========== MODAL XÁC NHẬN XÓA SẢN PHẨM ========== -->
+<div id="deleteModal" class="modal-delete">
+    <div class="modal-content-delete">
+        <h4>Xóa sản phẩm</h4>
+        <p id="deleteModalText">Bạn có chắc chắn muốn xóa sản phẩm này khỏi giỏ hàng?</p>
+        <form id="deleteForm" method="post" action="@Url.Action("Remove","Cart")">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" id="deleteProductId" />
+            <div class="modal-actions">
+                <button type="submit" class="btn btn-main">Xác nhận</button>
+                <button type="button" class="btn btn-outline-main" onclick="closeDeleteModal()">Hủy</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ========== MODAL XÁC NHẬN XÓA TOÀN BỘ ========== -->
+<div id="clearModal" class="modal-delete">
+    <div class="modal-content-delete">
+        <h4>Làm trống giỏ hàng</h4>
+        <p>Bạn có chắc chắn muốn xóa toàn bộ sản phẩm trong giỏ hàng không?</p>
+        <form method="post" action="@Url.Action("Clear","Cart")">
+            @Html.AntiForgeryToken()
+            <div class="modal-actions">
+                <button type="submit" class="btn btn-main">Xác nhận</button>
+                <button type="button" class="btn btn-outline-main" onclick="closeClearModal()">Hủy</button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,96 @@
+@model IEnumerable<convenience_store_main.Models.supplier>
+
+@{
+    ViewBag.Title = "Danh sách Nhà cung cấp";
+    Layout = "~/Views/Shared/_WarehouseLayout.cshtml";
+}
+
+<style>
+    .btn-cyan-outline {
+        color: #17a2b8;
+        border: 1px solid #17a2b8;
+        background: white;
+        font-weight: 500;
+    }
+
+        .btn-cyan-outline:hover {
+            background: #17a2b8;
+            color: white;
+            text-decoration: none;
+        }
+
+    .search-bar {
+        max-width: 400px;
+    }
+
+    .btn-search {
+        background: #17a2b8;
+        border: 1px solid #17a2b8;
+        color: white;
+    }
+
+        .btn-search:hover {
+            background: #138496;
+        }
+</style>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 bg-white d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">Danh sách Nhà cung cấp</h6>
+        @*<a href="@Url.Action("SupplierManage", new { action = "add" })" class="btn btn-sm btn-cyan-outline">
+            <i class="fas fa-plus"></i> Thêm mới
+        </a>*@
+    </div>
+
+    <div class="card-body">
+
+        <div class="mb-3">
+            @using (Html.BeginForm("SupplierView", "Warehouse", FormMethod.Get, new { @class = "d-flex gap-2" }))
+            {
+                <div class="input-group search-bar">
+                    <input type="text" name="search" value="@ViewBag.SearchTerm" class="form-control" placeholder="Tên, SĐT, Email..." autocomplete="off">
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-search"><i class="fas fa-search"></i> Tìm</button>
+                    </div>
+                </div>
+                if (!string.IsNullOrEmpty(ViewBag.SearchTerm))
+                { <a href="@Url.Action("SupplierView")" class="btn btn-secondary">Hủy</a>}
+            }
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover" width="100%" cellspacing="0">
+                <thead class="bg-primary text-white">
+                    <tr>
+                        <th>Mã NCC</th>
+                        <th>Tên nhà cung cấp</th>
+                        <th>SĐT</th>
+                        <th>Email</th>
+                        <th>Địa chỉ</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.code_suppliers</td>
+                                <td class="font-weight-bold">@item.tag</td>
+                                <td>@item.phone</td>
+                                <td>@item.email</td>
+                                <td>@item.address</td>
+                                <td>@(item.actived == true ? "Hoạt động" : "Ngưng")</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="6" class="text-center py-4">Chưa có nhà cung cấp nào.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

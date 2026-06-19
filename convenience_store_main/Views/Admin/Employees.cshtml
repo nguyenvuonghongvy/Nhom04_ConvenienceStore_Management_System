@@ -1,0 +1,138 @@
+﻿@model System.Data.DataTable
+@{
+    ViewBag.Title = "Quản lý Nhân viên";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1 class="page-title">Quản lý Nhân viên</h1>
+<link href="~/Content/admin-employees.css" rel="stylesheet" />
+@section Scripts {
+    <script src="~/Scripts/admin-employees.js"></script>
+}
+
+@if (TempData["ErrorEmployeesLoad"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorEmployeesLoad"]</div>
+}
+@if (TempData["SuccessAddEmployee"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessAddEmployee"]</div>
+}
+
+<div class="mb-3">
+    <a href="@Url.Action("AddEmployee", "Admin")" class="btn btn-primary" style="background-color:#00b7c7; border:none;">
+        Thêm nhân viên mới
+    </a>
+</div>
+
+<div class="mb-3 d-flex gap-2">
+    <input type="text" id="searchInput" class="form-control w-50" placeholder="Tìm kiếm theo mã, tên hoặc SĐT..." />
+</div>
+
+<table class="table table-striped table-bordered align-middle" id="employeesTable">
+    <thead class="table-dark" style="background-color:#00b7c7;">
+        <tr>
+            <th>ID</th>
+            <th>Mã NV</th>
+            <th>Tên</th>
+            <th>SĐT</th>
+            <th>Email</th>
+            <th>Ngày vào làm</th>
+            <th>Trạng thái</th>
+            <th>Ngày tạo</th>
+            <th>Ngày cập nhật</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Rows.Count > 0)
+        {
+            foreach (System.Data.DataRow row in Model.Rows)
+            {
+                <tr class="employee-row" data-phone="@row["phone"]" data-code="@row["code_employee"]" data-name="@row["full_name"]">
+                    <td>@row["id"]</td>
+                    <td>@row["code_employee"]</td>
+                    <td>@row["full_name"]</td>
+                    <td>@row["phone"]</td>
+                    <td>@row["email"]</td>
+                    <td>@(row["hire_date"] != DBNull.Value ? ((DateTime)row["hire_date"]).ToString("dd/MM/yyyy") : "-")</td>
+                    <td>@(row["actived"] != DBNull.Value && (bool)row["actived"] ? "Hoạt động" : "Ngưng hoạt động")</td>
+                    <td>@(row["created_at"] != DBNull.Value ? ((DateTime)row["created_at"]).ToString("dd/MM/yyyy") : "-")</td>
+                    <td>@(row["updated_at"] != DBNull.Value ? ((DateTime)row["updated_at"]).ToString("dd/MM/yyyy") : "-")</td>
+                    <td>
+                        <button type="button" class="btn btn-outline-info btn-sm w-100 mb-1"
+                                onclick="openEditModal('@row["id"]', '@row["code_employee"]', '@row["full_name"]', '@row["phone"]', '@row["email"]', '@row["hire_date"]', '@row["actived"]')">
+                            Sửa
+                        </button>
+                        <button type="button" class="btn btn-outline-info btn-sm w-100 mb-1"
+                                onclick="openDeleteModal('@row["id"]', '@row["full_name"]')">
+                            Xóa
+                        </button>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="10" class="text-center">Chưa có nhân viên nào.</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Modal Xóa -->
+<div id="deleteModal" class="modal-delete" style="display:none;">
+    <div class="modal-content-delete">
+        <h4>Xóa nhân viên</h4>
+        <p id="deleteModalText">Bạn có chắc chắn muốn xóa nhân viên này không?</p>
+        <form id="deleteForm" method="post" action="@Url.Action("DeleteEmployee","Admin")">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" id="deleteEmployeeId" />
+            <button type="submit" class="btn btn-danger" style="background-color:#00b7c7;border:none;">Xác nhận</button>
+            <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">Hủy</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Sửa -->
+<div id="editModal" class="modal-edit" style="display:none;">
+    <div class="modal-content-edit">
+        <h4>Chỉnh sửa nhân viên</h4>
+        <form id="editForm" method="post" action="@Url.Action("EditEmployeePost","Admin")">
+            @Html.AntiForgeryToken()
+            <input type="hidden" id="editEmployeeId" name="id" />
+
+            <div class="form-group">
+                <label for="editCode">Mã nhân viên</label>
+                <input type="text" id="editCode" name="code_employee" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label for="editName">Tên nhân viên</label>
+                <input type="text" id="editName" name="full_name" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label for="editPhone">SĐT</label>
+                <input type="text" id="editPhone" name="phone" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label for="editEmail">Email</label>
+                <input type="email" id="editEmail" name="email" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label for="editHireDate">Ngày vào làm</label>
+                <input type="date" id="editHireDate" name="hire_date" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label for="editActived">Trạng thái</label>
+                <select id="editActived" name="actived" class="form-control">
+                    <option value="true">Hoạt động</option>
+                    <option value="false">Ngưng hoạt động</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-success" style="background-color:#00b7c7;border:none;">Cập nhật</button>
+            <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Hủy</button>
+        </form>
+    </div>
+</div>

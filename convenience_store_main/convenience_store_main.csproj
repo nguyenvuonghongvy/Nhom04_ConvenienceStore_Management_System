@@ -1,0 +1,630 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{B427DFE4-4F09-4707-83D4-9E441F637E2F}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>convenience_store_main</RootNamespace>
+    <AssemblyName>convenience_store_main</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44372</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=4.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\lib\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="PagedList, Version=1.17.0.0, Culture=neutral, PublicKeyToken=abbb863e9397c5e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\PagedList.1.17.0.0\lib\net40\PagedList.dll</HintPath>
+    </Reference>
+    <Reference Include="PagedList.Mvc, Version=4.5.0.0, Culture=neutral, PublicKeyToken=abbb863e9397c5e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\PagedList.Mvc.4.5.0.0\lib\net40\PagedList.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\AdminController.cs" />
+    <Compile Include="Controllers\AIController.cs" />
+    <Compile Include="Controllers\CashierController.cs" />
+    <Compile Include="Controllers\EmployeeController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\ManagerController.cs" />
+    <Compile Include="Controllers\OrderController.cs" />
+    <Compile Include="Controllers\ProductController.cs" />
+    <Compile Include="Controllers\StoreController.cs" />
+    <Compile Include="Controllers\WarehouseController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Cart.cs" />
+    <Compile Include="Models\DatabaseDataContext.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DatabaseDataContext.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MyOrderViewModel.cs" />
+    <Compile Include="Models\ViewModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\GeminiService.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\about.css" />
+    <Content Include="Content\admin-employees.css" />
+    <Content Include="Content\admin-login.css" />
+    <Content Include="Content\admin-products.css" />
+    <Content Include="Content\admin-users.css" />
+    <Content Include="Content\ai-index.css" />
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\cart.css" />
+    <Content Include="Content\contact.css" />
+    <Content Include="Content\create-customer.css" />
+    <Content Include="Content\create-product.css" />
+    <Content Include="Content\admin-dashboard.css" />
+    <Content Include="Content\header.css" />
+    <Content Include="Content\home.css" />
+    <Content Include="Content\layout.css" />
+    <Content Include="Content\details-product.css" />
+    <Content Include="Content\login.css" />
+    <Content Include="Content\my-orders.css" />
+    <Content Include="Content\news.css" />
+    <Content Include="Content\PagedList.css" />
+    <Content Include="Content\product.css" />
+    <Content Include="Content\profile.css" />
+    <Content Include="Content\purchase.css" />
+    <Content Include="Content\admin.css" />
+    <Content Include="Content\store.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Images\other\about_1.jpg" />
+    <Content Include="Images\other\about_2.jpg" />
+    <Content Include="Images\other\about_3.jpg" />
+    <Content Include="Images\other\icontitleproduct.png" />
+    <Content Include="Images\other\logo.jpg" />
+    <Content Include="Images\other\qr-thanh-toan.jpg" />
+    <Content Include="Images\other\qr.jpg" />
+    <Content Include="Images\other\store_1.jpg" />
+    <Content Include="Images\other\store_10.jpg" />
+    <Content Include="Images\other\store_11.jpg" />
+    <Content Include="Images\other\store_12.jpg" />
+    <Content Include="Images\other\store_13.jpg" />
+    <Content Include="Images\other\store_2.jpg" />
+    <Content Include="Images\other\store_3.jpg" />
+    <Content Include="Images\other\store_4.jpg" />
+    <Content Include="Images\other\store_5.jpg" />
+    <Content Include="Images\other\store_6.jpg" />
+    <Content Include="Images\other\store_7.jpg" />
+    <Content Include="Images\other\store_8.jpg" />
+    <Content Include="Images\other\store_9.jpg" />
+    <Content Include="Images\other\tintuc_1.jpg" />
+    <Content Include="Images\other\tintuc_10.jpg" />
+    <Content Include="Images\other\tintuc_11.jpg" />
+    <Content Include="Images\other\tintuc_12.jpg" />
+    <Content Include="Images\other\tintuc_13.jpg" />
+    <Content Include="Images\other\tintuc_14.jpg" />
+    <Content Include="Images\other\tintuc_15.jpg" />
+    <Content Include="Images\other\tintuc_2.jpg" />
+    <Content Include="Images\other\tintuc_3.jpg" />
+    <Content Include="Images\other\tintuc_4.png" />
+    <Content Include="Images\other\tintuc_5.jpg" />
+    <Content Include="Images\other\tintuc_6.jpg" />
+    <Content Include="Images\other\tintuc_7.jpg" />
+    <Content Include="Images\other\tintuc_8.jpg" />
+    <Content Include="Images\other\tintuc_9.jpg" />
+    <Content Include="Images\products\10_banh-mi-me-han-quoc-vi-truyen-thong.png" />
+    <Content Include="Images\products\10_capheclassictrungnguyen.jpg" />
+    <Content Include="Images\products\10_chao-nhom-chong-dinh-2-quai-day-bang-rainy-14li-22-rnc2213tt-22cm.jpg" />
+    <Content Include="Images\products\10_kem-mach-nha-socola-gion-joyday-cay-65ml.jpg" />
+    <Content Include="Images\products\10_keo-ngam-khong-duong-huong-bac-ha-mentos-hop-35g.jpg" />
+    <Content Include="Images\products\10_nuoctinhkhietsatori.jpg" />
+    <Content Include="Images\products\10_snack-khoai-tay-vi-kem-chua-hanh-lays-stax.jpg" />
+    <Content Include="Images\products\10_soda.jpg" />
+    <Content Include="Images\products\10_trasuatranchaunuong.jpg" />
+    <Content Include="Images\products\10_tratao.jpg" />
+    <Content Include="Images\products\11_banh-mi-me-han-quoc-vi-dau.png" />
+    <Content Include="Images\products\11_caphekemsuanescafe.jpg" />
+    <Content Include="Images\products\11_kem-oc-que-socola-vani-cornetto-cay-66g.jpg" />
+    <Content Include="Images\products\11_keo-deo-chupa-chups-cool-cola-90g.jpg" />
+    <Content Include="Images\products\11_khan-giay-puri-2-lop-hop-180-to.jpg" />
+    <Content Include="Images\products\11_nuockhoangjeju.jpg" />
+    <Content Include="Images\products\11_snack-mi-huong-bo-bit-tet-oki-oki.jpg" />
+    <Content Include="Images\products\11_stinggold.jpg" />
+    <Content Include="Images\products\11_tradaohatchia.jpg" />
+    <Content Include="Images\products\11_trasuasocola.jpg" />
+    <Content Include="Images\products\12_banh-mi-me-han-quoc-vi-oi-hong.png" />
+    <Content Include="Images\products\12_caphesuadawakeup.jpg" />
+    <Content Include="Images\products\12_kem-danh-rang-p-s-bao-ve-123-tra-xanh-240g.jpg" />
+    <Content Include="Images\products\12_kem-oc-que-vani-socola-celano-cay-110ml.jpg" />
+    <Content Include="Images\products\12_keo-ca-phe-coffeeshot-cappuccino-kopiko-goi-140g.jpg" />
+    <Content Include="Images\products\12_nuockhoangfuijwa.jpg" />
+    <Content Include="Images\products\12_pepsiphucbontu.jpg" />
+    <Content Include="Images\products\12_snack-mi-huong-ga-nuong-oki-oki.jpg" />
+    <Content Include="Images\products\12_tradaolac.jpg" />
+    <Content Include="Images\products\12_trasuaduongnau.jpg" />
+    <Content Include="Images\products\13_banh-mi-que-pate-cha-bong.png" />
+    <Content Include="Images\products\13_bo-2-ban-chai-danh-rang-p-s-4-d-sach-sau.jpg" />
+    <Content Include="Images\products\13_kem-magnum-almond-walls-cay-645g.jpg" />
+    <Content Include="Images\products\13_keo_deo_vi_trai_cay_PlayMore_goi_64g.jpg" />
+    <Content Include="Images\products\13_snack_mi_huong_ga_nuong_oki_oki_goi_23g.jpg" />
+    <Content Include="Images\products\14_banh-mi-que-thit-heo-nuong-pho-mai.png" />
+    <Content Include="Images\products\14_kem-banh-ca-tra-xanh-binggrae-samanco-goi-150ml.jpg" />
+    <Content Include="Images\products\14_keo-deo-huong-trai-cay-chupa-chups-sour-belts-goi-56g.jpg" />
+    <Content Include="Images\products\14_nuoc-rua-tay-lifebuoy-bao-ve-vuot-troi-chai-177ml.jpg" />
+    <Content Include="Images\products\14_snack-muc-lan-muoi-ot-poca-goi-35g.jpg" />
+    <Content Include="Images\products\15_gum-xylitol-cool-mint-hu-58g.jpg" />
+    <Content Include="Images\products\15_kem-banh-ca-binggrae-samanco-goi-150ml.jpg" />
+    <Content Include="Images\products\15_sandwich-nuong-bap-pho-mai.png" />
+    <Content Include="Images\products\15_snack-hai-san-cay-ngot-bento-goi-22g.jpg" />
+    <Content Include="Images\products\16_keo-gum-khong-duong-lotte-xylitol-huong-blueberry-mint-hu-58g.jpg" />
+    <Content Include="Images\products\16_sandwich-nuong-ga-cay.png" />
+    <Content Include="Images\products\16_snack-hai-san-vi-cay-nong-bento-goi-22g.jpg" />
+    <Content Include="Images\products\17_keo-bac-ha-chanh-muoi-himalaya-salt-goi-15g.jpg" />
+    <Content Include="Images\products\17_sandwich-nuong-pizza.png" />
+    <Content Include="Images\products\17_snack-bap-vi-pho-mai-cay-koikeya-karamucho-goi-60g.jpg" />
+    <Content Include="Images\products\18_com-nam-ca-hoi-sot-cay.png" />
+    <Content Include="Images\products\18_snack-khoai-tay-vi-pho-mai-cay-koikeya-karamucho-goi-80g.jpg" />
+    <Content Include="Images\products\19_com-nam-ca-ngu-sot-teriyaki.png" />
+    <Content Include="Images\products\19_snack-bap-koikeya-polinky-goi-95g.jpg" />
+    <Content Include="Images\products\1_banh-quy.png" />
+    <Content Include="Images\products\1_caphesuahighland.jpg" />
+    <Content Include="Images\products\1_com_bo_bulgogi_phomai.png" />
+    <Content Include="Images\products\1_kem_socola_va_hat socola_Celano_cao_cap_hop_307g.jpg" />
+    <Content Include="Images\products\1_keo-socola-m-ms-sieu-gion-goi-30g.jpg" />
+    <Content Include="Images\products\1_nuockhoanglavie.jpg" />
+    <Content Include="Images\products\1_nuoc_giat_OMO_Matic.jpg" />
+    <Content Include="Images\products\1_pepsikhongduong.jpg" />
+    <Content Include="Images\products\1_trasuatranchauthaixanh.jpg" />
+    <Content Include="Images\products\1_traxanhhoalai.jpg" />
+    <Content Include="Images\products\20_banh-snack-vi-bap-rang-nabati-siip-hop-80g-4g-x-20_goi.jpg" />
+    <Content Include="Images\products\20_com-nam-ca-ngu-xot-bap-mayo.png" />
+    <Content Include="Images\products\21_cơm-nam-ga-quay-sot-gung-me.png" />
+    <Content Include="Images\products\21_snack-que-rau-tom-lotus-friend-goi-50g.jpg" />
+    <Content Include="Images\products\22_bun-thai.png" />
+    <Content Include="Images\products\22_snack-que-rau-muc-lotus-friend-goi-50g.jpg" />
+    <Content Include="Images\products\23_bun-thang.png" />
+    <Content Include="Images\products\23_snack-bap-vi-socola-mplus-chocolate-popcorn-chai-260g.jpg" />
+    <Content Include="Images\products\24_bun-lau-xien-hai-san.png" />
+    <Content Include="Images\products\24_Snack_tom_xot_tuong_mat_ong_Oishi_goi_70g.jpg" />
+    <Content Include="Images\products\25_mi-y-bo-bam.png" />
+    <Content Include="Images\products\25_Snack_dau_xanh_nuoc_dua_Oishi_goi_65g.jpg" />
+    <Content Include="Images\products\26_mi-y-thit-vien.png" />
+    <Content Include="Images\products\26_snack-nhan-so-co-la-vi-hazelnut-oishi-pillows-goi-85g.jpg" />
+    <Content Include="Images\products\27_mi-y-xuc-xich.png" />
+    <Content Include="Images\products\27_snack-que-nhan-vi-kem-tiramisu-akiko-oishi-goi-140g.jpg" />
+    <Content Include="Images\products\28_my-y-ga-chien-cay-ngot.png" />
+    <Content Include="Images\products\28_snack-que-nhan-vi-kem-mixed-berries-akiko-oishi-goi-140g.jpg" />
+    <Content Include="Images\products\29_sandwich-ga-so-t-chua-ngo-t.png" />
+    <Content Include="Images\products\29_snack-vi-bo-luc-lac-poca-goi-65g.jpg" />
+    <Content Include="Images\products\2_7upsodachanh.jpg" />
+    <Content Include="Images\products\2_banh-cracker-vi-com-non-afc-dinh-duong-hop-109g.jpg" />
+    <Content Include="Images\products\2_caphedendanescafe.jpg" />
+    <Content Include="Images\products\2_com_tam.png" />
+    <Content Include="Images\products\2_kem_vani_va_hat _socola_Celano_cao_cap_hop.jpg" />
+    <Content Include="Images\products\2_keo-socola-nhan-dau-phong-m-ms-goi-90g.jpg" />
+    <Content Include="Images\products\2_nuoc-giat-lix-sach-thom-huong-nang-ha-tui-32-kg-.jpg" />
+    <Content Include="Images\products\2_nuocuongtavi.jpg" />
+    <Content Include="Images\products\2_traoihong.jpg" />
+    <Content Include="Images\products\2_trasuatranchauthaido.jpg" />
+    <Content Include="Images\products\30_sandwich-thit-nguoi-pho-mai.png" />
+    <Content Include="Images\products\30_snack-khoai-tay-vi-tao-bien-ostar-goi-63g.jpg" />
+    <Content Include="Images\products\31_snack-khoai-tay-vi-kim-chi-han-quoc-ostar-goi-63g.jpg" />
+    <Content Include="Images\products\31_tteokbokki-signature-pho-mai.png" />
+    <Content Include="Images\products\32_snack-tom-cay-dac-biet-oishi-goi-39g.jpg" />
+    <Content Include="Images\products\32_tteokbokki-xu-c-xi-ch-pho-mai.png" />
+    <Content Include="Images\products\33_dau-phong-da-ca-hai-san-sieu-cay-oishi-95g.jpg" />
+    <Content Include="Images\products\3_banh-cracker-lua-mi-afc-dinh-duong-hop-172g.jpg" />
+    <Content Include="Images\products\3_caphesuageorgia.jpg" />
+    <Content Include="Images\products\3_com_chien_hai_san.png" />
+    <Content Include="Images\products\3_Kem_Caramel_muoi_Celano_cao_cap_hop_307g.jpg" />
+    <Content Include="Images\products\3_keo-deo-xep-hinh-vi-sua-chua-play-more-goi-64g.jpg" />
+    <Content Include="Images\products\3_mirindadua.jpg" />
+    <Content Include="Images\products\3_nuoc-rua-chen-sunlight-thien-nhien-gung-chai-717ml.jpg" />
+    <Content Include="Images\products\3_nuoctinhkhietlama.jpg" />
+    <Content Include="Images\products\3_trasuatranchauduongden.jpg" />
+    <Content Include="Images\products\3_traxanhmatong.jpg" />
+    <Content Include="Images\products\4_banh-quy-cracker-gery-pho-mai-hop-200gr.jpg" />
+    <Content Include="Images\products\4_caphedamrbrown.jpg" />
+    <Content Include="Images\products\4_cocacola.jpg" />
+    <Content Include="Images\products\4_com_chien_bo_trung.png" />
+    <Content Include="Images\products\4_kem_dau_socola_Vinamilk_min_hop_220g.jpg" />
+    <Content Include="Images\products\4_keo-dynamite-nhan-bac-ha-120g.jpg" />
+    <Content Include="Images\products\4_nuoc-rua-chen-izi-home-huong-tra-xanh-muoi-bien-chai-750g.jpg" />
+    <Content Include="Images\products\4_nuockhoangvikoda.jpg" />
+    <Content Include="Images\products\4_trabidaosuongsao.jpg" />
+    <Content Include="Images\products\4_trasuatruyenthong.jpg" />
+    <Content Include="Images\products\5_banh-cuon-phu-socola-gery-crunch-roll-hop-299g.jpg" />
+    <Content Include="Images\products\5_caphedenbirdy.jpg" />
+    <Content Include="Images\products\5_com_ga_kho_gung.png" />
+    <Content Include="Images\products\5_kem_sau_rieng_Vinamilk_min_ hop_220g.jpg" />
+    <Content Include="Images\products\5_keo-socola-sua-m-ms-goi-40g.jpg" />
+    <Content Include="Images\products\5_nuoctinhkhietdasani.jpg" />
+    <Content Include="Images\products\5_pepsi.jpg" />
+    <Content Include="Images\products\5_trabidao.jpg" />
+    <Content Include="Images\products\5_trasuamatcha.jpg" />
+    <Content Include="Images\products\5_vim-ve-sinh-zero-xanh-750ml.jpg" />
+    <Content Include="Images\products\6_banh_quy_socolachip_nhan_kem_dau_Parle_Platina_Hide&amp;Seek_112g.jpg" />
+    <Content Include="Images\products\6_caphelattekingcoffee.jpg" />
+    <Content Include="Images\products\6_com_ga_mam_toi.png" />
+    <Content Include="Images\products\6_fantanho.jpg" />
+    <Content Include="Images\products\6_kem_dua_Vinamilk_min_hop_220g.jpg" />
+    <Content Include="Images\products\6_keo-deo-loi-khuan-vi-trai-cay-bibica-huro-probiotics-goi-24g.jpg" />
+    <Content Include="Images\products\6_nuoc-lau-kinh-sieu-nhanh-sunlight-chai-520ml.jpg" />
+    <Content Include="Images\products\6_nuoctinhkhietaquafina.jpg" />
+    <Content Include="Images\products\6_trachanhxa.jpg" />
+    <Content Include="Images\products\6_trasuatranchau.jpg" />
+    <Content Include="Images\products\7_caphesuamaccoffee.jpg" />
+    <Content Include="Images\products\7_ca_tam_vi_muc_cay_dam_da_Biteez.jpg" />
+    <Content Include="Images\products\7_com_ga_sot_han_quoc.png" />
+    <Content Include="Images\products\7_kem-bap-ngot-joyday-cay-80ml.jpg" />
+    <Content Include="Images\products\7_keo-deo-huong-trai-cay-hon-hop-alpenliebe-jelly-bien-xanh-long-lanh-goi-90g.jpg" />
+    <Content Include="Images\products\7_nuockhoangvinhhao.jpg" />
+    <Content Include="Images\products\7_saxichuongduong.jpg" />
+    <Content Include="Images\products\7_trabidaolahanqua.jpg" />
+    <Content Include="Images\products\7_trasuaolongnuong.jpg" />
+    <Content Include="Images\products\7_xit-phong-oasis-natural-jasmine-tea-freesia-320ml.jpg" />
+    <Content Include="Images\products\8_3-cuon-tui-dung-rac-mau-tbp-64x78cm-1kg.jpg" />
+    <Content Include="Images\products\8_caphechonmaccoffee.jpg" />
+    <Content Include="Images\products\8_com_thit_bo_sot_bbq.png" />
+    <Content Include="Images\products\8_kem-sua-tuoi-cacao-lua-mach-nuvi-cay-44g.jpg" />
+    <Content Include="Images\products\8_keo-nhai-socola-huong-bac-ha-dynamite-chew-goi-125g.jpg" />
+    <Content Include="Images\products\8_nuocuongionkiem.jpg" />
+    <Content Include="Images\products\8_snack-khoai-tay-tom-hum-nuong-ngu-vi-lays-stax-lon.jpg" />
+    <Content Include="Images\products\8_stingvietquat.jpg" />
+    <Content Include="Images\products\8_traolong.jpg" />
+    <Content Include="Images\products\8_trasuatranchaukhoaimon.jpg" />
+    <Content Include="Images\products\9_caphemuoiongbau.jpg" />
+    <Content Include="Images\products\9_com_tron_han_quoc.png" />
+    <Content Include="Images\products\9_giay-chong-dinh-bach-hoa-xanh-45cm-x-10m.jpg" />
+    <Content Include="Images\products\9_kem-socola-nhan-mut-dau-tay-hung-linh-snow-baby-x-cay-60ml.jpg" />
+    <Content Include="Images\products\9_keo-ngam-khong-duong-chanh-bac-ha-mentos-hop-35g.jpg" />
+    <Content Include="Images\products\9_nuoctinhkhietnumber1.jpg" />
+    <Content Include="Images\products\9_snack-khoai-tay-vi-tu-nhien-lays-stax-lon.jpg" />
+    <Content Include="Images\products\9_sprite.jpg" />
+    <Content Include="Images\products\9_trasuatranchaudau.jpg" />
+    <Content Include="Images\products\9_trathanhnhiet.jpg" />
+    <Content Include="Images\slides\Slide1.jpg" />
+    <Content Include="Images\slides\Slide2.jpg" />
+    <Content Include="Images\slides\Slide3.jpg" />
+    <Content Include="Images\slides\Slide4.jpg" />
+    <Content Include="Images\slides\Slide5.jpg" />
+    <Content Include="Images\slides\Slide10.jpg" />
+    <Content Include="Images\slides\Slide6.jpg" />
+    <Content Include="Images\slides\Slide7.jpg" />
+    <Content Include="Images\slides\Slide8.jpg" />
+    <Content Include="Images\slides\Slide9.jpg" />
+    <Content Include="Scripts\admin-customer.js" />
+    <Content Include="Scripts\admin-employees.js" />
+    <Content Include="Scripts\admin-layout.js" />
+    <Content Include="Scripts\admin-users.js" />
+    <Content Include="Scripts\ai-scripts.js" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Models\DatabaseDataContext.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>DatabaseDataContext.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="Models\DatabaseDataContext.dbml.layout">
+      <DependentUpon>DatabaseDataContext.dbml</DependentUpon>
+    </None>
+    <None Include="Scripts\jquery-3.7.0.intellisense.js" />
+    <Content Include="Scripts\cart.js" />
+    <Content Include="Scripts\check-out.js" />
+    <Content Include="Scripts\header.js" />
+    <Content Include="Scripts\jquery-3.7.0.js" />
+    <Content Include="Scripts\jquery-3.7.0.min.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\admin-product.js" />
+    <Content Include="Scripts\product.js" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\Account\Register.cshtml" />
+    <Content Include="Views\Shared\_Header.cshtml" />
+    <Content Include="Views\Shared\_Footer.cshtml" />
+    <Content Include="Views\Product\Index.cshtml" />
+    <Content Include="Views\Product\Details.cshtml" />
+    <Content Include="Views\Cart\Index.cshtml" />
+    <Content Include="Views\Account\Profile.cshtml" />
+    <Content Include="Views\Cart\Checkout.cshtml" />
+    <Content Include="Views\Cart\Receipt.cshtml" />
+    <Content Include="Views\Cart\MyOrders.cshtml" />
+    <Content Include="Views\Home\New.cshtml" />
+    <Content Include="Views\Admin\Dashboard.cshtml" />
+    <Content Include="Views\Shared\_AdminLayout.cshtml" />
+    <Content Include="Views\Admin\Products.cshtml" />
+    <Content Include="Views\Admin\AddProducts.cshtml" />
+    <Content Include="Views\Admin\Login.cshtml" />
+    <Content Include="Views\Admin\AccessDenied.cshtml" />
+    <Content Include="Views\Admin\Customers.cshtml" />
+    <Content Include="Views\Admin\AddCustomer.cshtml" />
+    <Content Include="Views\Admin\Users.cshtml" />
+    <Content Include="Views\Admin\Employees.cshtml" />
+    <Content Include="Views\Admin\AddEmployee.cshtml" />
+    <Content Include="Views\Store\Index.cshtml" />
+    <Content Include="Views\Cashier\Login.cshtml" />
+    <Content Include="Views\Cashier\Dashboard.cshtml" />
+    <Content Include="Views\Cashier\AccessDenied.cshtml" />
+    <Content Include="Views\Cashier\ReportSalesDay.cshtml" />
+    <Content Include="Views\Cashier\ReportSalesMonth.cshtml" />
+    <Content Include="Views\Cashier\ReportTopProduct.cshtml" />
+    <Content Include="Views\Cashier\ReportStock.cshtml" />
+    <Content Include="Views\Employee\Login.cshtml" />
+    <Content Include="Views\Employee\Dashboard.cshtml" />
+    <Content Include="Views\Employee\AccessDenied.cshtml" />
+    <Content Include="Views\Manager\Login.cshtml" />
+    <Content Include="Views\Manager\Dashboard.cshtml" />
+    <Content Include="Views\Manager\AccessDenied.cshtml" />
+    <Content Include="Views\Warehouse\Login.cshtml" />
+    <Content Include="Views\Warehouse\Dashboard.cshtml" />
+    <Content Include="Views\Warehouse\AccessDenied.cshtml" />
+    <Content Include="Views\Warehouse\StockView.cshtml" />
+    <Content Include="Views\Warehouse\StockImport.cshtml" />
+    <Content Include="Views\Warehouse\StockExport.cshtml" />
+    <Content Include="Views\Warehouse\StockAdjust.cshtml" />
+    <Content Include="Views\Warehouse\StockHistory.cshtml" />
+    <Content Include="Views\Warehouse\StockTransfer.cshtml" />
+    <Content Include="Views\Warehouse\SupplierView.cshtml" />
+    <Content Include="Views\Warehouse\SupplierManage.cshtml" />
+    <Content Include="Views\Warehouse\PurchaseOrders.cshtml" />
+    <Content Include="Views\Warehouse\PurchaseOrderCreate.cshtml" />
+    <Content Include="Views\Warehouse\PurchaseOrderDetail.cshtml" />
+    <Content Include="Views\Shared\_WarehouseLayout.cshtml" />
+    <Content Include="Views\Shared\_CashierLayout.cshtml" />
+    <Content Include="Views\Shared\_EmployeeLayout.cshtml" />
+    <Content Include="Views\Shared\_ManagerLayout.cshtml" />
+    <Content Include="Views\Employee\CustomerList.cshtml" />
+    <Content Include="Views\Employee\CustomerCreate.cshtml" />
+    <Content Include="Views\Employee\CustomerEdit.cshtml" />
+    <Content Include="Views\Employee\ProductList.cshtml" />
+    <Content Include="Views\Employee\ProductDetail.cshtml" />
+    <Content Include="Views\Employee\OrderCreate.cshtml" />
+    <Content Include="Views\Employee\OrderList.cshtml" />
+    <Content Include="Views\Employee\OrderDetail.cshtml" />
+    <Content Include="Views\Employee\CustomerDetail.cshtml" />
+    <Content Include="Views\Employee\CustomerDelete.cshtml" />
+    <Content Include="Views\Manager\EmployeeList.cshtml" />
+    <Content Include="Views\Manager\EmployeeCreate.cshtml" />
+    <Content Include="Views\Manager\EmployeeDetail.cshtml" />
+    <Content Include="Views\Manager\StockList.cshtml" />
+    <Content Include="Views\Manager\CustomerList.cshtml" />
+    <Content Include="Views\Manager\ProductList.cshtml" />
+    <Content Include="Views\Manager\OrderList.cshtml" />
+    <Content Include="Views\Manager\CustomerDetail.cshtml" />
+    <Content Include="Views\Manager\ProductDetail.cshtml" />
+    <Content Include="Views\Admin\UserList.cshtml" />
+    <Content Include="Views\Admin\UserCreate.cshtml" />
+    <Content Include="Views\Admin\UserEdit.cshtml" />
+    <Content Include="Views\AI\Index.cshtml" />
+    <Content Include="Views\Manager\OrderDetail.cshtml" />
+    <Content Include="Views\Manager\EmployeeEdit.cshtml" />
+    <Content Include="Views\Manager\ProductEdit.cshtml" />
+    <Content Include="Views\Manager\ProductCreate.cshtml" />
+    <Content Include="Views\Shared\_ChatBot.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Views\Order\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.0.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>55334</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44372/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

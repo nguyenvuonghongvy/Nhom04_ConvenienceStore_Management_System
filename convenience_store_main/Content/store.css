@@ -1,0 +1,103 @@
+﻿/* Container chính */
+#storesContainer {
+    margin-top: 20px;
+}
+
+/* Card cửa hàng */
+.store-card .card {
+    border-radius: 15px; /* bo góc */
+    overflow: hidden; /* cắt phần ảnh tràn */
+    border: 2px solid #00b7c7; /* màu chủ đạo */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* shadow nhẹ */
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; /* hiệu ứng khi hover */
+}
+
+    /* Hover card: đổi màu viền bo và nâng lên */
+    .store-card .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        border-color: #0095a0; /* màu viền bo mới khi hover */
+    }
+
+/* Ảnh card */
+.store-card .card-img-top {
+    border-bottom: 1px solid #00b7c7; /* viền dưới ảnh màu chủ đạo */
+}
+
+/* Body card */
+.store-card .card-body {
+    padding: 15px;
+}
+
+/* Tiêu đề card */
+.store-card .card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #00b7c7; /* màu chủ đạo cho tên */
+}
+
+/* Text nhỏ */
+.store-card .card-text {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+/* Thêm khoảng cách giữa các card */
+#storesRow {
+    gap: 0px;
+}
+
+/* Responsive: mobile */
+@media (max-width: 576px) {
+    .store-card {
+        margin-bottom: 20px;
+    }
+}
+.pagination {
+    justify-content: center;
+    display: flex;
+    padding-left: 0;
+    list-style: none;
+}
+
+.page-item {
+    margin: 0 2px;
+}
+
+    .page-item a, .page-item span {
+        position: relative;
+        display: block;
+        padding: 0.5rem 0.75rem;
+        margin-left: -1px;
+        line-height: 1.25;
+        color: #00b7c7;
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        text-decoration: none;
+        border-radius: 0.25rem;
+    }
+
+    .page-item.active span, .page-item.active a {
+        z-index: 1;
+        color: #fff;
+        background-color: #00b7c7;
+        border-color: #00b7c7;
+    }
+
+    .page-item a:hover {
+        color: #0056b3;
+        background-color: #e9ecef;
+        border-color: #dee2e6;
+    }
+
+.hover-shadow {
+    transition: all 0.3s ease;
+    border: 1px solid #eee !important;
+}
+
+    .hover-shadow:hover {
+        box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
+        border-color: #ff6600 !important;
+        transform: translateY(-2px);
+    }

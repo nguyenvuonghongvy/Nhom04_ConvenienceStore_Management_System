@@ -1,0 +1,43 @@
+﻿@model convenience_store_main.Models.customer
+
+@{
+    ViewBag.Title = "Xóa khách hàng";
+    Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+}
+
+<div class="card shadow mb-4 border-left-danger">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-danger">Xác nhận xóa khách hàng</h6>
+    </div>
+    <div class="card-body">
+        <h4 class="text-danger mb-4">Bạn có chắc chắn muốn xóa khách hàng này không?</h4>
+        <div class="alert alert-warning">
+            <i class="fas fa-exclamation-triangle"></i> <strong>Lưu ý:</strong> Hành động này không thể hoàn tác. Nếu khách hàng đã có đơn hàng, việc xóa có thể bị từ chối do ràng buộc dữ liệu.
+        </div>
+
+        <dl class="row">
+            <dt class="col-sm-3">Mã khách hàng:</dt>
+            <dd class="col-sm-9">@Model.code_customers</dd>
+
+            <dt class="col-sm-3">Họ và tên:</dt>
+            <dd class="col-sm-9 font-weight-bold">@Model.full_name</dd>
+
+            <dt class="col-sm-3">Số điện thoại:</dt>
+            <dd class="col-sm-9">@Model.phone</dd>
+
+            <dt class="col-sm-3">Điểm tích lũy:</dt>
+            <dd class="col-sm-9">@Model.loyalty_points</dd>
+        </dl>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <div class="form-actions no-color mt-4">
+                <button type="submit" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Xác nhận xóa
+                </button>
+                <a href="@Url.Action("CustomerList")" class="btn btn-secondary">Hủy bỏ</a>
+            </div>
+        }
+    </div>
+</div>

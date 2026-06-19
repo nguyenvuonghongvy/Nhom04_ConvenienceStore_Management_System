@@ -1,0 +1,47 @@
+@{
+    ViewBag.Title = "Điều chỉnh kho";
+    Layout = "~/Views/Shared/_WarehouseLayout.cshtml";
+}
+
+<div class="card shadow mb-4" style="max-width: 600px; margin: 0 auto;">
+    <div class="card-header py-3 bg-white">
+        <h6 class="m-0 font-weight-bold text-primary">Phiếu điều chỉnh tồn kho</h6>
+    </div>
+    <div class="card-body">
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">@TempData["Error"]</div>
+        }
+
+        @using (Html.BeginForm("StockAdjust", "Warehouse", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-group mb-3">
+                <label class="font-weight-bold">Chọn Kho hàng</label>
+                @Html.DropDownList("warehouse_id", new SelectList(ViewBag.Stores, "id", "tag"), "Chọn kho...", new { @class = "form-control", required = "required" })
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="font-weight-bold">Chọn Sản phẩm</label>
+                @Html.DropDownList("product_id", new SelectList(ViewBag.Products, "id", "tag"), "Chọn sản phẩm...", new { @class = "form-control", required = "required" })
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="font-weight-bold">Số lượng thực tế (Sau kiểm kê)</label>
+                <input type="number" name="quantity" class="form-control" placeholder="Nhập số lượng đúng..." required />
+                <small class="text-muted">Hệ thống sẽ tự động tính toán chênh lệch.</small>
+            </div>
+
+            <div class="form-group mb-4">
+                <label class="font-weight-bold">Ghi chú (Lý do điều chỉnh)</label>
+                <textarea name="note" class="form-control" rows="3" placeholder="Ví dụ: Hàng hỏng, mất mát, nhập sai..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-warning w-100 text-dark font-weight-bold">
+                <i class="fas fa-check-circle"></i> Xác nhận điều chỉnh
+            </button>
+            <a href="@Url.Action("StockView")" class="btn btn-secondary w-100 mt-2">Hủy bỏ</a>
+        }
+    </div>
+</div>

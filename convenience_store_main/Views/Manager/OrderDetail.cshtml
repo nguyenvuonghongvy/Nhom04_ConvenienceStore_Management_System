@@ -1,0 +1,110 @@
+﻿@model convenience_store_main.Models.sales_order
+
+@{
+    ViewBag.Title = "Chi tiết đơn hàng";
+    Layout = "~/Views/Shared/_ManagerLayout.cshtml";
+
+    // Lấy danh sách từ ViewBag
+    var itemList = ViewBag.OrderItems as List<convenience_store_main.Models.sales_order_item>;
+}
+
+<style>
+    .btn-cyan-outline {
+        color: #17a2b8;
+        border: 1px solid #17a2b8;
+        background: white;
+        padding: 6px 20px;
+        transition: 0.2s;
+        text-decoration: none;
+    }
+
+        .btn-cyan-outline:hover {
+            background: #17a2b8;
+            color: white;
+        }
+
+    .invoice-header-box {
+        background: #f8f9fa;
+        border: 1px solid #e3e6f0;
+        border-radius: 5px;
+        padding: 15px;
+        height: 100%;
+    }
+</style>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 bg-white d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-info">Đơn hàng #@Model.code_sales_orders</h6>
+        <span class="badge badge-success px-3 py-2">@(Model.status_orders ?? "Hoàn thành")</span>
+    </div>
+    <div class="card-body">
+        <div class="row mb-4">
+            <div class="col-md-6 mb-3">
+                <div class="invoice-header-box">
+                    <h6 class="font-weight-bold text-dark border-bottom pb-2">Thông tin đơn hàng</h6>
+                    <p class="mb-1"><strong>Ngày tạo:</strong> @(Model.sold_at.HasValue ? Model.sold_at.Value.ToString("dd/MM/yyyy HH:mm") : "N/A")</p>
+                    <p class="mb-1"><strong>Thu ngân:</strong> @(Model.employee != null ? Model.employee.full_name : "N/A")</p>
+                    <p class="mb-0"><strong>Thanh toán:</strong> @Model.payment_method</p>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="invoice-header-box">
+                    <h6 class="font-weight-bold text-dark border-bottom pb-2">Khách hàng</h6>
+                    <p class="mb-1"><strong>Họ tên:</strong> @(Model.customer != null ? Model.customer.full_name : "Khách lẻ")</p>
+                    <p class="mb-1"><strong>SĐT:</strong> @(Model.customer != null ? Model.customer.phone : "---")</p>
+                    <p class="mb-0"><strong>Ghi chú:</strong> @(string.IsNullOrEmpty(Model.note) ? "Không có" : Model.note)</p>
+                </div>
+            </div>
+        </div>
+
+        <h5 class="font-weight-bold text-dark mb-3">Sản phẩm đã mua</h5>
+        <div class="table-responsive border rounded">
+            <table class="table table-striped table-hover mb-0">
+                <thead class="bg-info text-white">
+                    <tr>
+                        <th class="text-center">STT</th>
+                        <th>Tên sản phẩm</th>
+                        <th class="text-right">Đơn giá</th>
+                        <th class="text-center">SL</th>
+                        <th class="text-right">Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (itemList != null && itemList.Count > 0)
+                    {
+                        int i = 1;
+                        foreach (var detail in itemList)
+                        {
+                            <tr>
+                                <td class="text-center">@i</td>
+                                <td class="font-weight-bold">@(detail.product != null ? detail.product.tag : "Sản phẩm đã xóa")</td>
+                                <td class="text-right">@string.Format("{0:N0}", detail.unit_price)</td>
+                                <td class="text-center">@detail.quantity</td>
+                                <td class="text-right font-weight-bold">@string.Format("{0:N0}", detail.line_total)</td>
+                            </tr>
+                            i++;
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="5" class="text-center py-3">Không có sản phẩm nào.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-lg-4 ml-auto">
+                <table class="table table-sm table-clear">
+                    <tbody>
+                        <tr><td class="left"><strong>Tạm tính</strong></td><td class="right text-right">@string.Format("{0:N0}", Model.subtotal)</td></tr>
+                        <tr><td class="left"><strong>Giảm giá</strong></td><td class="right text-right text-danger">- @string.Format("{0:N0}", Model.discount)</td></tr>
+                        <tr class="bg-light border-top"><td class="left align-middle"><strong class="text-dark h5">TỔNG CỘNG</strong></td><td class="right text-right"><strong class="text-danger h3">@string.Format("{0:N0} đ", Model.total)</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <hr />
+        <a href="@Url.Action("OrderList")" class="btn btn-cyan-outline"><i class="fas fa-arrow-left"></i> Quay lại danh sách</a>
+    </div>
+</div>

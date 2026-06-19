@@ -1,0 +1,191 @@
+﻿@{
+    ViewBag.Title = "Trang chủ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/home.css" rel="stylesheet" />
+<!-- ===== Carousel 1: Banner quảng bá ===== -->
+<div id="mainSlide" class="carousel slide" data-ride="carousel" data-interval="4000">
+    <ul class="carousel-indicators">
+        <li data-target="#mainSlide" data-slide-to="0" class="active"></li>
+        <li data-target="#mainSlide" data-slide-to="1"></li>
+        <li data-target="#mainSlide" data-slide-to="2"></li>
+        <li data-target="#mainSlide" data-slide-to="3"></li>
+        <li data-target="#mainSlide" data-slide-to="4"></li>
+    </ul>
+
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="~/Images/slides/Slide1.jpg" alt="Khuyến mãi đồ uống mùa hè">
+            <div class="carousel-caption">
+                <h3>Ưu đãi mùa hè</h3>
+                <p>Giảm giá 30% cho tất cả các loại đồ uống giải nhiệt!</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="~/Images/slides/Slide2.jpg" alt="Đồ ăn nhanh buổi sáng">
+            <div class="carousel-caption">
+                <h3>Bữa sáng nhanh gọn</h3>
+                <p>Khởi đầu ngày mới cùng combo bánh & cà phê chỉ 29.000đ.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="~/Images/slides/Slide3.jpg" alt="Chương trình tích điểm">
+            <div class="carousel-caption">
+                <h3>Tích điểm đổi quà</h3>
+                <p>Mua sắm càng nhiều – nhận quà càng hấp dẫn!</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="~/Images/slides/Slide4.jpg" alt="Giao hàng tận nơi">
+            <div class="carousel-caption">
+                <h3>Giao hàng nhanh chóng</h3>
+                <p>Đặt hàng online – nhận hàng chỉ trong 30 phút!</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="~/Images/slides/Slide5.jpg" alt="Sản phẩm mới">
+            <div class="carousel-caption">
+                <h3>Sản phẩm mới ra mắt</h3>
+                <p>Khám phá ngay các món ăn & thức uống mới tại cửa hàng.</p>
+            </div>
+        </div>
+    </div>
+
+    <a class="carousel-control-prev" href="#mainSlide" data-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </a>
+    <a class="carousel-control-next" href="#mainSlide" data-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </a>
+</div>
+
+
+<!-- ===== Carousel 2: Sản phẩm nổi bật ===== -->
+<img src="~/Images/other/icontitleproduct.png" alt="Icon sản phẩm" class="section-icon">
+<a href="@Url.Action("Index", "Product")" style="text-decoration: none"><h2 class="section-title" style="color:#00b7c7">Sản phẩm</h2></a>
+<div id="featuredSlide" class="carousel slide mt-4" data-ride="carousel" data-interval="5000">
+    <ul class="carousel-indicators">
+        <li data-target="#featuredSlide" data-slide-to="0" class="active"></li>
+        <li data-target="#featuredSlide" data-slide-to="1"></li>
+        <li data-target="#featuredSlide" data-slide-to="2"></li>
+        <li data-target="#featuredSlide" data-slide-to="3"></li>
+        <li data-target="#featuredSlide" data-slide-to="4"></li>
+    </ul>
+
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="~/Images/slides/Slide6.jpg" alt="Cà phê sữa đá">
+            <div class="carousel-caption">
+                <h3>Cà phê sữa đá</h3>
+                <p>Đậm đà hương vị Việt – lựa chọn số 1 buổi sáng.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="~/Images/slides/Slide7.jpg" alt="Trà sữa trân châu">
+            <div class="carousel-caption">
+                <h3>Trà sữa trân châu</h3>
+                <p>Hương vị ngọt ngào, topping đa dạng, cực hấp dẫn!</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="~/Images/slides/Slide8.jpg" alt="Snack vị phô mai">
+            <div class="carousel-caption">
+                <h3>Snack vị phô mai</h3>
+                <p>Giòn tan, thơm béo – món ăn vặt yêu thích mọi thời đại.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="~/Images/slides/Slide9.jpg" alt="Bánh mì sandwich">
+            <div class="carousel-caption">
+                <h3>Bánh mì sandwich</h3>
+                <p>Tiện lợi, dinh dưỡng, ngon miệng cho mọi bữa ăn.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="~/Images/slides/Slide10.jpg" alt="Nước ép trái cây">
+            <div class="carousel-caption">
+                <h3>Nước ép trái cây</h3>
+                <p>Tươi ngon 100% từ thiên nhiên – bổ sung vitamin mỗi ngày.</p>
+            </div>
+        </div>
+    </div>
+
+    <a class="carousel-control-prev" href="#featuredSlide" data-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </a>
+    <a class="carousel-control-next" href="#featuredSlide" data-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </a>
+</div>
+<section class="news-section">
+    <div class="news-header">
+        <a style="text-decoration: none"><h2>TIN TỨC</h2></a>
+        <p>Cập nhật các xu hướng, chương trình và sản phẩm mới nhất từ H2O Store</p>
+    </div>
+
+    <div class="news-container">
+        <div class="news-card">
+            <img src="~/Images/other/tintuc_1.jpg" alt="News 1">
+            <div class="news-content">
+                <h3>Ra mắt sản phẩm nước khoáng thiên nhiên mới</h3>
+                <p class="news-date">Ngày 05/11/2025</p>
+                <p>H2O Store chính thức giới thiệu dòng nước khoáng thiên nhiên với công nghệ lọc hiện đại, mang đến hương vị tinh khiết và tốt cho sức khỏe.</p>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <img src="~/Images/other/tintuc_2.jpg" alt="News 2">
+            <div class="news-content">
+                <h3>Ưu đãi lớn tháng 11: Giảm 20% cho đơn hàng online</h3>
+                <p class="news-date">Ngày 01/11/2025</p>
+                <p>Đặt hàng qua website H2O Store ngay hôm nay để nhận ưu đãi giảm giá hấp dẫn cùng nhiều quà tặng đặc biệt.</p>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <img src="~/Images/other/tintuc_3.jpg" alt="News 3">
+            <div class="news-content">
+                <h3>Chiến dịch “Uống sạch sống xanh” cùng H2O Store</h3>
+                <p class="news-date">Ngày 25/10/2025</p>
+                <p>Chung tay bảo vệ môi trường với H2O Store bằng việc sử dụng bình nước tái sử dụng và tham gia các hoạt động cộng đồng xanh.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="info-section">
+    <div class="info-container">
+        <div class="info-box">
+            <h3>Giới thiệu</h3>
+            <p>H2O Store là chuỗi cửa hàng cung cấp nước tinh khiết và đồ uống chất lượng cao, hướng tới sức khỏe và trải nghiệm tốt nhất cho khách hàng.</p>
+        </div>
+        <div class="info-box">
+            <h3>Tuyển dụng</h3>
+            <p>Chúng tôi luôn tìm kiếm những ứng viên năng động, đam mê và muốn phát triển cùng H2O Store. Hãy gia nhập đội ngũ ngay hôm nay!</p>
+        </div>
+        <div class="info-box">
+            <h3>Nhượng quyền</h3>
+            <p>Trở thành đối tác của H2O Store và cùng nhau mở rộng hệ thống phân phối nước sạch trên toàn quốc.</p>
+        </div>
+        <div class="info-box">
+            <h3>Liên hệ</h3>
+            <p>Hotline: 1900 1234<br>Email: contact@h2ostore.vn<br>Địa chỉ: 123 Nguyễn Văn Cừ, Q.5, TP.HCM</p>
+        </div>
+    </div>
+
+    <div class="subscribe-box">
+        <h2>Đăng ký nhận thông tin mới nhất</h2>
+        <form class="subscribe-form">
+            <input type="email" placeholder="Nhập email của bạn..." required>
+            <button type="submit">Đăng ký</button>
+        </form>
+    </div>
+</section>

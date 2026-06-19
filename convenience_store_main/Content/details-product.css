@@ -1,0 +1,51 @@
+﻿.product-card {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+    .product-card img {
+        transition: transform 0.3s ease;
+    }
+
+        .product-card img:hover {
+            transform: scale(1.05);
+        }
+
+.card-body p, .card-body .row div {
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .product-card .row {
+        flex-direction: column;
+    }
+
+    .card-body .d-flex {
+        flex-direction: column;
+    }
+}
+
+/* Nút thêm vào giỏ hàng */
+.btn-addcart {
+    background-color: #00b7c7;
+    color: #fff;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+    .btn-addcart:hover {
+        background-color: #0095a3;
+    }
+
+/* Nút quay lại */
+.btn-back {
+    background-color: #6c757d;
+    color: #fff;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+    .btn-back:hover {
+        background-color: #5a6268;
+    }
+

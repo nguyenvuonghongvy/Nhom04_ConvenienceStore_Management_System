@@ -1,0 +1,62 @@
+﻿@model convenience_store_main.Models.account
+
+@{
+    ViewBag.Title = "Sửa tài khoản";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    bool canAssign = ViewBag.CanAssignRole ?? false;
+}
+
+<div class="card shadow mb-4" style="max-width: 600px; margin: 0 auto;">
+    <div class="card-header py-3 bg-white">
+        <h6 class="m-0 font-weight-bold text-primary">Cập nhật: @Model.username</h6>
+    </div>
+    <div class="card-body">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.id)
+            @Html.HiddenFor(m => m.username)
+
+            <div class="form-group mb-3">
+                <label>Username</label>
+                <input type="text" class="form-control" value="@Model.username" disabled readonly />
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Email</label>
+                @Html.EditorFor(m => m.email, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Mật khẩu (Nhập mới để đổi)</label>
+                @Html.EditorFor(m => m.password, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+
+            if (canAssign)
+            {
+                <div class="form-group mb-3">
+                    <label>Vai trò (Role)</label>
+                    <select name="roles" class="form-control">
+                        <option value="Employee" @(Model.roles == "Employee" ? "selected" : "")>Nhân viên</option>
+                        <option value="Manager" @(Model.roles == "Manager" ? "selected" : "")>Quản lý</option>
+                        <option value="Cashier" @(Model.roles == "Cashier" ? "selected" : "")>Thu ngân</option>
+                        <option value="Warehouse" @(Model.roles == "Warehouse" ? "selected" : "")>Thủ kho</option>
+                        <option value="Admin" @(Model.roles == "Admin" ? "selected" : "")>Admin</option>
+                    </select>
+                </div>
+            }
+            else
+            {
+                @Html.HiddenFor(m => m.roles)
+            }
+
+            <div class="form-check mb-4">
+                @Html.CheckBoxFor(m => m.actived.Value, new { @class = "form-check-input" })
+                <label class="form-check-label">Đang hoạt động (Active)</label>
+            </div>
+
+            <button type="submit" class="btn btn-warning w-100">Cập nhật</button>
+            <a href="@Url.Action("UserList")" class="btn btn-secondary w-100 mt-2">Hủy</a>
+        }
+    </div>
+</div>

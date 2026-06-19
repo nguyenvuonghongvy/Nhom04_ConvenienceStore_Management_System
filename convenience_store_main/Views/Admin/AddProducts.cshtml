@@ -1,0 +1,107 @@
+﻿@model convenience_store_main.Models.product
+
+@{
+    ViewBag.Title = "Tạo sản phẩm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<link href="~/Content/create-product.css" rel="stylesheet" />
+
+@using (Html.BeginForm("AddProducts", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="row g-3">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <!-- SKU -->
+        <div class="col-md-6 mb-3">
+            <strong>@Html.LabelFor(m => m.sku, "Mã SKU", htmlAttributes: new { @class = "form-label" })</strong>
+            @Html.EditorFor(m => m.sku, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(m => m.sku, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Code Product -->
+        <div class="col-md-6 mb-3">
+            <strong>@Html.LabelFor(m => m.code_product, "Mã sản phẩm", htmlAttributes: new { @class = "form-label" })</strong>
+            @Html.EditorFor(m => m.code_product, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(m => m.code_product, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Hình ảnh -->
+        <div class="col-md-6 mb-3">
+            <strong>@Html.Label("image", "Hình ảnh sản phẩm", htmlAttributes: new { @class = "form-label" })</strong>
+            <input type="file" name="image" class="form-control" />
+            @Html.ValidationMessageFor(m => m.image, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Tên sản phẩm -->
+        <div class="col-md-6 mb-3">
+            <strong>@Html.LabelFor(m => m.tag, "Tên sản phẩm", htmlAttributes: new { @class = "form-label" })</strong>
+            @Html.EditorFor(m => m.tag, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(m => m.tag, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <strong>@Html.LabelFor(m => m.id_category, "Danh mục", new { @class = "form-label" })</strong>
+            @Html.DropDownListFor(
+                m => m.id_category,
+                (IEnumerable<SelectListItem>)ViewBag.Categories,
+                "Chọn danh mục",
+                new { @class = "form-select" }
+            )
+            @Html.ValidationMessageFor(m => m.id_category, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <strong>@Html.LabelFor(m => m.id_unit, "Đơn vị", new { @class = "form-label" })</strong>
+            @Html.DropDownListFor(
+                m => m.id_unit,
+                (IEnumerable<SelectListItem>)ViewBag.Units,
+                "Chọn đơn vị",
+                new { @class = "form-select" }
+            )
+            @Html.ValidationMessageFor(m => m.id_unit, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Thương hiệu -->
+        <div class="col-md-6 mb-3">
+            <strong>@Html.LabelFor(m => m.brand, "Thương hiệu", htmlAttributes: new { @class = "form-label" })</strong>
+            @Html.EditorFor(m => m.brand, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(m => m.brand, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Giá nhập -->
+        <div class="col-md-6 mb-3">
+            <strong>@Html.LabelFor(m => m.cost_price, "Giá nhập (VNĐ)", htmlAttributes: new { @class = "form-label" })</strong>
+            @Html.EditorFor(m => m.cost_price, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(m => m.cost_price, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Giá bán -->
+        <div class="col-md-6 mb-3">
+            <strong>@Html.LabelFor(m => m.sale_price, "Giá bán (VNĐ)", htmlAttributes: new { @class = "form-label" })</strong>
+            @Html.EditorFor(m => m.sale_price, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(m => m.sale_price, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Tồn tối thiểu -->
+        <div class="col-md-6 mb-3">
+            <strong>@Html.LabelFor(m => m.reoder_level, "Mức tồn tối thiểu", htmlAttributes: new { @class = "form-label" })</strong>
+            @Html.EditorFor(m => m.reoder_level, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(m => m.reoder_level, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Mô tả -->
+        <div class="col-12 mb-3">
+            <strong>@Html.LabelFor(m => m.descriptions, "Mô tả", htmlAttributes: new { @class = "form-label" })</strong>
+            @Html.TextAreaFor(m => m.descriptions, new { @class = "form-control", rows = 8 })
+            @Html.ValidationMessageFor(m => m.descriptions, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Submit -->
+        <div class="col-12 mt-4">
+            <button type="submit" class="btn btn-primary" style="background-color:#00b7c7; border:none;">Tạo sản phẩm</button>
+            <a href="@Url.Action("Products", "Admin")" class="btn btn-secondary ms-2">Quay lại</a>
+        </div>
+    </div>
+}

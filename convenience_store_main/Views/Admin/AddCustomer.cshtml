@@ -1,0 +1,48 @@
+﻿@model convenience_store_main.Models.customer
+
+@{
+    ViewBag.Title = "Tạo khách hàng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<link href="~/Content/create-customer.css" rel="stylesheet" />
+
+@using (Html.BeginForm("AddCustomer", "Admin", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <div class="row g-3">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <!-- Tên khách hàng -->
+        <div class="col-md-6 mb-3">
+            <strong>@Html.LabelFor(m => m.tag, "Tên khách hàng", htmlAttributes: new { @class = "form-label" })</strong>
+            @Html.EditorFor(m => m.tag, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(m => m.tag, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Email -->
+        <div class="col-md-6 mb-3">
+            <strong>@Html.LabelFor(m => m.email, "Email", htmlAttributes: new { @class = "form-label" })</strong>
+            @Html.EditorFor(m => m.email, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(m => m.email, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Mật khẩu tài khoản -->
+        <div class="col-md-6 mb-3">
+            <strong>@Html.Label("password", "Mật khẩu tài khoản", htmlAttributes: new { @class = "form-label" })</strong>
+            <input type="password" name="password" class="form-control" />
+        </div>
+
+        <!-- Xác nhận mật khẩu -->
+        <div class="col-md-6 mb-3">
+            <strong>@Html.Label("confirmPassword", "Xác nhận mật khẩu", htmlAttributes: new { @class = "form-label" })</strong>
+            <input type="password" name="confirmPassword" class="form-control" />
+        </div>
+
+        <!-- Submit -->
+        <div class="col-12 mt-4">
+            <button type="submit" class="btn btn-primary" style="background-color:#00b7c7; border:none;">Tạo khách hàng</button>
+            <a href="@Url.Action("Customers", "Admin")" class="btn btn-secondary ms-2">Quay lại</a>
+        </div>
+    </div>
+}

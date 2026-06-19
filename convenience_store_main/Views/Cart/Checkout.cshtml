@@ -1,0 +1,142 @@
+﻿
+@model List<convenience_store_main.Models.Cart>
+@{
+    ViewBag.Title = "Thanh toán";
+    decimal total = 0m;
+    if (ViewBag.Total != null)
+    {
+        try { total = Convert.ToDecimal(ViewBag.Total); } catch { total = Model?.Sum(i => i.Total) ?? 0m; }
+    }
+    else
+    {
+        total = Model?.Sum(i => i.Total) ?? 0m;
+    }
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+
+<link href="~/Content/cart.css" rel="stylesheet" />
+@*<script src="~/Scripts/check-out.js"></script>*@
+<div class="container my-5">
+    <h2 class="text-center text-uppercase mb-4" style="color:#00b7c7; font-weight:bold;">Thanh toán</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-warning text-center">
+            Giỏ hàng trống. <a href="@Url.Action("Index","Product")">Tiếp tục mua sắm</a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-md-8">
+                <table class="table table-bordered table-hover align-middle shadow-sm">
+                    <thead style="background-color:#00b7c7; color:white;" class="text-center">
+                        <tr>
+                            <th>Hình ảnh</th>
+                            <th>Sản phẩm</th>
+                            <th>Giá</th>
+                            <th>Số lượng</th>
+                            <th>Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td style="width:120px;">
+                                    <img src="@Url.Content(item.Image ?? "~/Images/products/1_caphesuahighland.jpg")"
+                                         alt="@item.ProductName"
+                                         class="img-fluid rounded"
+                                         style="max-height:80px; border:2px solid #00b7c7;" />
+                                </td>
+                                <td>@item.ProductName</td>
+                                <td class="text-right text-primary">@String.Format("{0:N0} ₫", item.Price)</td>
+                                <td class="text-center">@item.Quantity</td>
+                                <td class="text-right text-danger font-weight-bold">@String.Format("{0:N0} ₫", item.Total)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Tóm tắt đơn hàng</h5>
+                        <div class="d-flex justify-content-between">
+                            <span>Tạm tính</span>
+                            <strong>@String.Format("{0:N0} ₫", Model.Sum(i => i.Total))</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-2">
+                            <span>Giảm giá</span>
+                            <strong>@String.Format("{0:N0} ₫", 0)</strong>
+                        </div>
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="h5">Tổng phải trả</span>
+                            <span class="h5 text-danger">@String.Format("{0:N0} ₫", total)</span>
+                        </div>
+
+                        <h6>Thông tin người mua</h6>
+                        <p class="small text-muted">
+                            @if (User.Identity.IsAuthenticated)
+                            {
+                                <text>@User.Identity.Name</text>
+                            }
+                            else
+                            {
+                                <text>Khách (vui lòng đăng nhập để lưu đơn)</text>
+                            }
+                        </p>
+
+                        @using (Html.BeginForm("CheckoutConfirm", "Cart", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+
+                            <div class="mb-2">
+                                <label class="form-label">Phương thức thanh toán</label>
+                                <select name="paymentMethod" id="paymentSelect" class="form-control">
+                                    <option value="Cash">Tiền mặt</option>
+                                    <option value="Online">Chuyển khoản</option>
+                                </select>
+                            </div>
+
+                            <div id="qrContainer" class="mt-2" style="display:none;">
+                                <p class="text-muted">Vui lòng quét mã dưới đây:</p>
+                                <img src="@Url.Content("~/Images/other/qr-thanh-toan.jpg")" width="50%" alt="QR Code" />
+                            </div>
+
+                            <div class="mb-2">
+                                <label class="form-label">Ghi chú (không bắt buộc)</label>
+                                <textarea name="note" class="form-control" rows="2" placeholder="Ghi chú cho đơn hàng"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-success btn-block" style="background-color:#00b7c7; border:none;">
+                                <i class="fa fa-credit-card"></i> Xác nhận & Thanh toán
+                            </button>
+                        }
+                        <a href="@Url.Action("Index","Cart")" class="btn btn-back" style="text-decoration: none">Quay lại giỏ hàng</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    document.getElementById('paymentSelect').addEventListener('change', function () {
+        var qrContainer = document.getElementById('qrContainer');
+
+        if (this.value === 'Online') {
+            qrContainer.style.display = 'block';
+        } else {
+            qrContainer.style.display = 'none';
+        }
+    });
+
+</script>

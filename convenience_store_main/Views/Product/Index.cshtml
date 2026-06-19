@@ -1,0 +1,120 @@
+﻿@using PagedList.Mvc;
+@using PagedList;
+@model IPagedList<convenience_store_main.Models.product>
+
+@{
+    ViewBag.Title = "Danh sách sản phẩm";
+}
+
+<link href="~/Content/product.css" rel="stylesheet" />
+<link href="~/Content/PagedList.css" rel="stylesheet" type="text/css" />
+
+@section Scripts {
+    <script src="~/Scripts/product.js"></script>
+}
+
+<div class="container my-4">
+
+    @using (Html.BeginForm("Index", "Product", FormMethod.Get, new { id = "filterForm", @class = "d-flex flex-wrap gap-3 mb-3 align-items-center" }))
+    {
+        <input type="text" name="search" value="@ViewBag.SearchTerm" class="form-control w-50"
+               placeholder="Tìm kiếm sản phẩm theo tên hoặc mã...">
+
+        <select name="category" class="form-select w-auto" onchange="document.getElementById('filterForm').submit();">
+            <option value="">Tất cả danh mục</option>
+            <option value="Food" @(ViewBag.CategoryFilter == "Food" ? "selected" : "")>Đồ ăn</option>
+            <option value="Drink" @(ViewBag.CategoryFilter == "Drink" ? "selected" : "")>Thức uống</option>
+            <option value="Service" @(ViewBag.CategoryFilter == "Service" ? "selected" : "")>Dịch vụ</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary">Tìm</button>
+    }
+
+    <div id="productsContainer">
+        @if (Model != null && Model.Count > 0)
+        {
+            <div class="row" id="productsRow">
+                @foreach (var item in Model)
+                {
+                    var imagePath = item.image;
+                    if (string.IsNullOrEmpty(imagePath))
+                    {
+                        imagePath = "~/Images/products/1_caphesuahighland.jpg";
+                    }
+                    else
+                    {
+                        if (!imagePath.StartsWith("~") && !imagePath.StartsWith("/"))
+                        {
+                            imagePath = "~/Images/products/" + imagePath;
+                        }
+                    }
+
+                    <div class="col-md-3 col-sm-6 mb-4 product-card">
+                        <div class="card h-100 shadow-sm border-0 hover-shadow">
+                            <img src="@Url.Content(imagePath)"
+                                 class="card-img-top"
+                                 alt="@item.tag"
+                                 style="height:220px;object-fit:cover;">
+
+                            <div class="card-body d-flex flex-column justify-content-between">
+                                <h5 class="card-title text-truncate" title="@item.tag">
+                                    @item.tag
+                                </h5>
+
+                                <p class="card-text text-danger font-weight-bold mb-2">
+                                    @String.Format("{0:N0} ₫", item.sale_price)
+                                </p>
+
+                                <p class="card-text text-muted small mb-2">Thương hiệu: @item.brand</p>
+                                <p class="card-text text-muted small">Mã: @item.code_product</p>
+
+                                <p class="card-text text-muted small">
+                                    Danh mục: @(item.category != null ? item.category.tag : "N/A")
+                                </p>
+                                <p class="card-text text-muted small">
+                                    Đơn vị: @(item.unit != null ? item.unit.tag : "N/A")
+                                </p>
+
+                                <div class="mt-auto">
+                                    <a href="@Url.Action("Details", "Product", new { id = item.id })"
+                                       class="btn btn-outline-info btn-sm w-100 mb-2">
+                                        Xem chi tiết
+                                    </a>
+
+                                    <a href="@Url.Action("AddToCart", "Cart",
+                                           new { id = item.id, tag = item.tag,
+                                                 sale_price = item.sale_price, image = item.image })"
+                                       class="btn btn-outline-info btn-sm w-100 mb-2">
+                                        Thêm vào giỏ
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="d-flex justify-content-center mt-4">
+                @Html.PagedListPager(Model, page => Url.Action("Index",
+                    new { page, search = ViewBag.SearchTerm, category = ViewBag.CategoryFilter }),
+                    new PagedListRenderOptions
+                    {
+                        LiElementClasses = new string[] { "page-item" },
+                        DisplayLinkToFirstPage = PagedListDisplayMode.Always,
+                        DisplayLinkToLastPage = PagedListDisplayMode.Always,
+                        DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+                        DisplayLinkToNextPage = PagedListDisplayMode.Always,
+                        MaximumPageNumbersToDisplay = 5,
+                        UlElementClasses = new string[] { "pagination" }
+                    })
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning text-center mt-4">
+                Không có sản phẩm nào để hiển thị.
+            </div>
+        }
+    </div>
+</div>
+

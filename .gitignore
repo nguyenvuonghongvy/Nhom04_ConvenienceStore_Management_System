@@ -1,0 +1,15 @@
+## Ignore Visual Studio temporary files, build results, and NuGet packages
+.vs/
+.vscode/
+[Bb]in/
+[Oo]bj/
+packages/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.ipch
+*.db
+*.opendb
+backup/

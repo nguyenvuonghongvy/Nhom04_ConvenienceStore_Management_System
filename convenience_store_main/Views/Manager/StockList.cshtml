@@ -1,0 +1,129 @@
+﻿@model IEnumerable<convenience_store.Controllers.StockViewModel>
+
+@{
+    ViewBag.Title = "Quản lý Tồn kho";
+    Layout = "~/Views/Shared/_ManagerLayout.cshtml";
+}
+
+<style>
+    /* CSS Badge trạng thái */
+    .status-badge {
+        padding: 5px 10px;
+        border-radius: 15px;
+        color: white;
+        font-size: 0.9em;
+        text-align: center;
+        display: inline-block;
+        min-width: 80px;
+    }
+
+    .bg-good {
+        background-color: #28a745;
+    }
+
+    .bg-warning {
+        background-color: #ffc107;
+        color: black;
+    }
+
+    .bg-danger {
+        background-color: #dc3545;
+    }
+
+    /* CSS Thanh tìm kiếm */
+    .search-bar {
+        max-width: 400px;
+    }
+
+    .btn-search {
+        background-color: #17a2b8;
+        border: 1px solid #17a2b8;
+        color: white;
+    }
+
+        .btn-search:hover {
+            background-color: #138496;
+            color: white;
+        }
+</style>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 bg-white d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">Báo cáo tồn kho hệ thống</h6>
+    </div>
+
+    <div class="card-body">
+
+        <div class="mb-3">
+            @using (Html.BeginForm("StockList", "Manager", FormMethod.Get, new { @class = "d-flex gap-2" }))
+            {
+                <div class="input-group search-bar">
+                    <input type="text" name="search" value="@ViewBag.SearchTerm"
+                           class="form-control"
+                           placeholder="Nhập tên sản phẩm hoặc mã SKU..." autocomplete="off">
+                    <div class="input-group-append">
+                        <button class="btn btn-search" type="submit">
+                            <i class="fas fa-search"></i> Tìm kiếm
+                        </button>
+                    </div>
+                </div>
+
+                if (!string.IsNullOrEmpty(ViewBag.SearchTerm))
+                {
+                    <a href="@Url.Action("StockList", "Manager")" class="btn btn-secondary">Hủy lọc</a>
+                }
+            }
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover" width="100%" cellspacing="0">
+                <thead class="bg-primary text-white">
+                    <tr>
+                        <th>Mã SKU</th>
+                        <th>Tên sản phẩm</th>
+                        <th class="text-center">Tổng số lượng</th>
+                        <th class="text-center">Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="align-middle">@item.Code</td>
+                                <td class="font-weight-bold align-middle">@item.Name</td>
+                                <td class="text-center font-weight-bold align-middle" style="font-size: 1.1em;">
+                                    @item.Quantity
+                                </td>
+                                <td class="text-center align-middle">
+                                    @if (item.Quantity > 50)
+                                    {
+                                        <span class="status-badge bg-good">Ổn định</span>
+                                    }
+                                    else if (item.Quantity > 0)
+                                    {
+                                        <span class="status-badge bg-warning">Sắp hết</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-badge bg-danger">Hết hàng</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-5">
+                                <i class="fas fa-search fa-2x mb-3"></i><br>
+                                Không tìm thấy sản phẩm nào trong kho.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

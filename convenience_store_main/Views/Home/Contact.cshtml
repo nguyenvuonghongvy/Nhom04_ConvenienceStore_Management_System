@@ -1,0 +1,38 @@
+﻿@{
+    ViewBag.Title = "Liên hệ";
+}
+<link href="~/Content/contact.css" rel="stylesheet" />
+
+<main class="contact-page" aria-labelledby="contactTitle">
+    <h2 id="contactTitle" class="page-title">@ViewBag.Title</h2>
+
+    <p class="contact-intro">Chúng tôi rất vui khi nhận được phản hồi từ bạn. Hãy liên hệ với H2O Store qua các kênh dưới đây:</p>
+
+    <div class="contact-info">
+        <div class="contact-item">
+            <address>
+                <strong>Tên cửa hàng: </strong>H2O Store<br />
+                <strong>Địa chỉ: </strong>140 Lê Trọng Tấn, phường Tây Thạnh, quận Tân Phú, Thành phố Hồ Chí Minh.<br />
+                <abbr title="Điện thoại"><strong>Phone:</strong></abbr> 028 7302 2525
+            </address>
+        </div>
+
+        <div class="contact-item">
+            <address>
+                <strong>Hỗ trợ khách hàng:</strong> <a href="mailto:support@h2ostore.com">support@h2ostore.com</a><br />
+                <strong>Marketing:</strong> <a href="mailto:marketing@h2ostore.com">marketing@h2ostore.com</a><br />
+                <strong>Quản trị viên:</strong> <a href="mailto:marketing@h2ostore.com">admin@h2ostore.com</a><br />
+                <strong>Nhân viên:</strong> <a href="mailto:marketing@h2ostore.com">emp@h2ostore.com</a>
+
+            </address>
+        </div>
+    </div>
+
+    <div class="contact-map">
+        <iframe src="@Url.Action("Index", "Home")"
+                width="100%" height="300" style="border:0;" allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+</main>

@@ -1,0 +1,70 @@
+﻿@model convenience_store_main.Models.customer
+
+@{
+    ViewBag.Title = "Cập nhật khách hàng";
+    Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+    bool canEditLoyalty = ViewBag.CanEditLoyalty ?? false;
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Thông tin khách hàng: @Model.full_name</h6>
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(model => model.id)
+                    @Html.HiddenFor(model => model.code_customers)
+                    @Html.HiddenFor(model => model.created_at)
+
+                    <div class="form-group">
+                        <label>Mã khách hàng</label>
+                        <input type="text" class="form-control" value="@Model.code_customers" disabled readonly />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Họ và tên</label>
+                        @Html.EditorFor(model => model.full_name, new { htmlAttributes = new { @class = "form-control", required = "required" } })
+                    </div>
+
+                    <div class="form-group">
+                        <label>Số điện thoại</label>
+                        @Html.EditorFor(model => model.phone, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        @Html.EditorFor(model => model.email, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+
+                    <div class="form-group">
+                        <label>Địa chỉ</label>
+                        @Html.TextAreaFor(model => model.address, new { @class = "form-control", rows = "2" })
+                    </div>
+
+                    <hr />
+
+                    <div class="form-group bg-light p-3 border rounded">
+                        <label class="font-weight-bold">Điểm tích lũy (Loyalty Points)</label>
+                        @if (canEditLoyalty)
+                        {
+                            @Html.EditorFor(model => model.loyalty_points, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                            <small class="form-text text-muted">Bạn có quyền chỉnh sửa điểm số này.</small>
+                        }
+                        else
+                        {
+                            @Html.EditorFor(model => model.loyalty_points, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                            <small class="form-text text-danger">Bạn không có quyền chỉnh sửa điểm số.</small>
+                        }
+                    </div>
+
+                    <button type="submit" class="btn btn-primary mt-3">Cập nhật</button>
+                    <a href="@Url.Action("CustomerList")" class="btn btn-secondary mt-3">Quay lại</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

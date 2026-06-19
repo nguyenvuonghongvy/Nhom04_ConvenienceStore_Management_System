@@ -1,0 +1,36 @@
+﻿/* purchase.css */
+.table th, .table td {
+    vertical-align: middle;
+}
+
+.btn-custom {
+    background-color: #00b7c7;
+    color: #fff;
+    border: none;
+}
+
+    .btn-custom:hover {
+        background-color: #0099a8;
+        color: #fff;
+    }
+
+.card {
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+h3, h5 {
+    color: #00b7c7;
+}
+
+.form-control {
+    border-radius: 0.375rem;
+}
+
+.table thead {
+    background-color: #e6f9ff;
+}
+
+.alert {
+    border-radius: 0.375rem;
+}

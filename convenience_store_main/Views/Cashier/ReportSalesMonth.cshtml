@@ -1,0 +1,31 @@
+@model IEnumerable<convenience_store.Controllers.ReportViewModel>
+@{ ViewBag.Title = "Báo cáo tháng"; Layout = "~/Views/Shared/_CashierLayout.cshtml"; }
+
+<h2 class="mb-4 text-primary font-weight-bold">Báo cáo doanh thu theo tháng</h2>
+<div class="card shadow mb-4">
+    <div class="card-body">
+        @using (Html.BeginForm("ReportSalesMonth", "Cashier", FormMethod.Get, new { @class = "form-inline mb-3" }))
+        {
+            <label class="mr-2">Tháng:</label><input type="number" name="month" value="@ViewBag.SelectedMonth" class="form-control mr-2" style="width:70px" min="1" max="12" />
+            <label class="mr-2">Năm:</label><input type="number" name="year" value="@ViewBag.SelectedYear" class="form-control mr-2" style="width:100px" />
+            <button class="btn btn-primary">Xem</button>
+        }
+        <table class="table table-bordered table-striped">
+            <thead class="bg-primary text-white"><tr><th>Ngày</th><th>Đơn hàng</th><th>Doanh thu</th></tr></thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr><td>@item.Label</td><td>@item.TotalOrders</td><td class="text-success font-weight-bold">@string.Format("{0:N0} đ", item.TotalRevenue)</td></tr>
+                    }
+                    <tr class="bg-light font-weight-bold"><td>TỔNG CỘNG</td><td>@Model.Sum(x => x.TotalOrders)</td><td class="text-danger">@string.Format("{0:N0} đ", Model.Sum(x => x.TotalRevenue))</td></tr>
+                }
+                else
+                {
+                    <tr><td colspan="3" class="text-center py-4">Tháng này chưa có doanh thu.</td></tr>
+}
+            </tbody>
+        </table>
+    </div>
+</div>

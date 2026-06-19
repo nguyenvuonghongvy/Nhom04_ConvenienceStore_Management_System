@@ -1,0 +1,135 @@
+﻿@model IEnumerable<convenience_store_main.Models.account>
+
+@{
+    ViewBag.Title = "Quản lý Tài khoản";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .btn-cyan-outline {
+        color: #17a2b8;
+        border: 1px solid #17a2b8;
+        background-color: white;
+        font-weight: 500;
+        transition: 0.2s;
+    }
+
+        .btn-cyan-outline:hover {
+            background-color: #17a2b8;
+            color: white;
+            text-decoration: none;
+        }
+
+    /* Style màu sắc Role */
+    .badge-admin {
+        background-color: #dc3545;
+        color: white;
+    }
+    /* Đỏ */
+    .badge-manager {
+        background-color: #ffc107;
+        color: black;
+    }
+    /* Vàng */
+    .badge-cashier {
+        background-color: #28a745;
+        color: white;
+    }
+    /* Xanh lá */
+    .badge-warehouse {
+        background-color: #007bff;
+        color: white;
+    }
+    /* Xanh dương */
+    .badge-employee {
+        background-color: #17a2b8;
+        color: white;
+    }
+    /* Xanh lam */
+</style>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 bg-white d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">Tài khoản hệ thống</h6>
+        <a href="@Url.Action("UserCreate", "Admin")" class="btn btn-sm btn-cyan-outline">
+            <i class="fas fa-plus"></i> Thêm mới
+        </a>
+    </div>
+
+    <div class="card-body">
+
+        <div class="mb-3">
+            @using (Html.BeginForm("UserList", "Admin", FormMethod.Get, new { @class = "d-flex gap-2" }))
+            {
+                <input type="text" name="search" value="@ViewBag.SearchTerm"
+                       class="form-control w-50"
+                       placeholder="Nhập Username, Email hoặc Quyền (Role)..." autocomplete="off">
+
+                <button type="submit" class="btn btn-primary" style="background-color:#00b7c7; border:none;">
+                    <i class="fas fa-search"></i> Tìm kiếm
+                </button>
+
+                if (!string.IsNullOrEmpty(ViewBag.SearchTerm))
+                {
+                    <a href="@Url.Action("UserList", "Admin")" class="btn btn-secondary">Hủy lọc</a>
+                }
+            }
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered align-middle">
+                <thead class="table-dark" style="background-color:#00b7c7;">
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Vai trò (Role)</th>
+                        <th>Trạng thái</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            // --- LOGIC CHỌN MÀU MỚI TẠI ĐÂY ---
+                            string badgeClass = "badge-secondary";
+                            string role = item.roles ?? "";
+
+                            if (role == "Admin") { badgeClass = "badge-admin"; }
+                            else if (role == "Manager") { badgeClass = "badge-manager"; }
+                            else if (role == "Cashier") { badgeClass = "badge-cashier"; }
+                            else if (role == "Warehouse") { badgeClass = "badge-warehouse"; }
+                            else { badgeClass = "badge-employee"; }
+                            // -----------------------------------
+
+                            <tr>
+                                <td class="font-weight-bold">@item.username</td>
+                                <td>@item.email</td>
+                                <td>
+                                    <span class="badge @badgeClass" style="font-size: 0.9em; padding: 6px 10px;">
+                                        @role
+                                    </span>
+                                </td>
+                                <td>
+                                    @if (item.actived == true)
+                                    {<span class="text-success"><i class="fas fa-check-circle"></i> Active</span> }
+                                    else
+                                    { <span class="text-secondary"><i class="fas fa-ban"></i> Locked</span>}
+                                </td>
+                                <td>
+                                    <a href="@Url.Action("UserEdit", new { id = item.id })" class="btn btn-sm btn-cyan-outline">Sửa</a>
+                                    <a href="@Url.Action("UserDelete", new { id = item.id })" class="btn btn-sm btn-outline-danger" onclick="return confirm('Xóa tài khoản này?');">Xóa</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="5" class="text-center py-4 text-muted">Không tìm thấy tài khoản nào.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

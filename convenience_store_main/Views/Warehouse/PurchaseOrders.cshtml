@@ -1,0 +1,115 @@
+@model IEnumerable<convenience_store_main.Models.purchase_order>
+
+@{
+    ViewBag.Title = "Danh sách Đơn đặt hàng";
+    Layout = "~/Views/Shared/_WarehouseLayout.cshtml";
+}
+
+<style>
+    .btn-cyan-outline {
+        color: #17a2b8;
+        border: 1px solid #17a2b8;
+        background: white;
+        font-weight: 500;
+        transition: 0.2s;
+    }
+
+        .btn-cyan-outline:hover {
+            background: #17a2b8;
+            color: white;
+            text-decoration: none;
+        }
+
+    .search-bar {
+        max-width: 400px;
+    }
+
+    .btn-search {
+        background-color: #00b7c7;
+        border: 1px solid #00b7c7;
+        color: white;
+    }
+
+        .btn-search:hover {
+            background-color: #0099a8;
+            color: white;
+        }
+</style>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 bg-white d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">Danh sách Đơn đặt hàng</h6>
+        <a href="@Url.Action("PurchaseOrderCreate")" class="btn btn-sm btn-cyan-outline">
+            <i class="fas fa-plus"></i> Tạo đơn mới
+        </a>
+    </div>
+
+    <div class="card-body">
+
+        <div class="mb-3">
+            @using (Html.BeginForm("PurchaseOrders", "Warehouse", FormMethod.Get, new { @class = "d-flex gap-2" }))
+            {
+                <div class="input-group search-bar">
+                    <input type="text" name="search" value="@ViewBag.SearchTerm"
+                           class="form-control"
+                           placeholder="Nhập mã đơn đặt hàng..." autocomplete="off">
+                    <div class="input-group-append">
+                        <button class="btn btn-search" type="submit"><i class="fas fa-search"></i> Tìm</button>
+                    </div>
+                </div>
+                if (!string.IsNullOrEmpty(ViewBag.SearchTerm))
+                { <a href="@Url.Action("PurchaseOrders")" class="btn btn-secondary">Hủy</a>}
+            }
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover" width="100%" cellspacing="0">
+                <thead class="bg-primary text-white">
+                    <tr>
+                        <th>Mã đơn</th>
+                        <th>Ngày đặt</th>
+                        <th>Nhà cung cấp</th>
+                        <th>Kho nhận</th>
+                        <th>Trạng thái</th>
+                        <th>Tổng tiền</th>
+                        <th class="text-center">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="font-weight-bold">@item.code_purchase_orders</td>
+                                <td>@(item.order_date.HasValue ? item.order_date.Value.ToString("dd/MM/yyyy") : "")</td>
+                                <td>@(item.supplier != null ? item.supplier.tag : "N/A")</td>
+                                <td>@(item.store != null ? item.store.tag : "N/A")</td>
+                                <td>
+                                    @if (item.status_purchase == "COMPLETED")
+                                    {<span class="badge bg-success">Hoàn thành</span> }
+                                    else if (item.status_purchase == "CANCELLED")
+                                    { <span class="badge bg-danger">Đã hủy</span> }
+                                    else
+                                    { <span class="badge bg-warning text-dark">Đang chờ</span>}
+                                </td>
+                                <td class="text-right text-danger font-weight-bold">@string.Format("{0:N0}", item.total)</td>
+                                <td class="text-center">
+                                    <a href="@Url.Action("PurchaseOrderDetail", new { id = item.id })" class="btn btn-sm btn-cyan-outline">
+                                        Chi tiết
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-4 text-muted">Chưa có đơn đặt hàng nào.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

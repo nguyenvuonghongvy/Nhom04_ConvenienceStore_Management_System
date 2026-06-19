@@ -1,0 +1,117 @@
+﻿@model IEnumerable<convenience_store_main.Models.sales_order>
+
+@{
+    ViewBag.Title = "Lịch sử Đơn hàng";
+    Layout = "~/Views/Shared/_ManagerLayout.cshtml";
+}
+
+<style>
+    .btn-cyan-outline {
+        color: #17a2b8;
+        border: 1px solid #17a2b8;
+        background-color: white;
+        font-weight: 500;
+        transition: 0.2s;
+    }
+
+        .btn-cyan-outline:hover {
+            background-color: #17a2b8;
+            color: white;
+            text-decoration: none;
+        }
+
+    /* Style cho thanh tìm kiếm */
+    .search-bar {
+        max-width: 500px;
+    }
+
+    .btn-search {
+        background-color: #17a2b8;
+        border: 1px solid #17a2b8;
+        color: white;
+    }
+
+        .btn-search:hover {
+            background-color: #138496;
+            color: white;
+        }
+</style>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 bg-white d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">Toàn bộ đơn hàng</h6>
+    </div>
+
+    <div class="card-body">
+
+        <div class="mb-3">
+            @using (Html.BeginForm("OrderList", "Manager", FormMethod.Get, new { @class = "d-flex gap-2" }))
+            {
+                <div class="input-group search-bar">
+                    <input type="text" name="search" value="@ViewBag.SearchTerm"
+                           class="form-control"
+                           placeholder="Nhập mã đơn, tên khách hoặc thu ngân..." autocomplete="off">
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-search">
+                            <i class="fas fa-search"></i> Tìm kiếm
+                        </button>
+                    </div>
+                </div>
+
+                if (!string.IsNullOrEmpty(ViewBag.SearchTerm))
+                {
+                    <a href="@Url.Action("OrderList", "Manager")" class="btn btn-secondary">Hủy lọc</a>
+                }
+            }
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered" width="100%" cellspacing="0">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Mã đơn</th>
+                        <th>Ngày bán</th>
+                        <th>Khách hàng</th>
+                        <th>Thu ngân</th>
+                        <th class="text-right">Tổng tiền</th>
+                        <th class="text-center">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-primary font-weight-bold">@item.code_sales_orders</td>
+
+                                <td>@(item.sold_at.HasValue ? item.sold_at.Value.ToString("dd/MM/yyyy HH:mm") : "")</td>
+
+                                <td>@(item.customer != null ? item.customer.full_name : "Khách lẻ")</td>
+
+                                <td>@(item.employee != null ? item.employee.full_name : "N/A")</td>
+
+                                <td class="text-right text-danger font-weight-bold">@string.Format("{0:N0}", item.total)</td>
+
+                                <td class="text-center">
+                                    <a href="@Url.Action("OrderDetail", new { id = item.id })" class="btn btn-sm btn-cyan-outline">
+                                        Xem
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted">
+                                <i class="fas fa-search fa-2x mb-3"></i><br>
+                                Không tìm thấy đơn hàng nào phù hợp.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

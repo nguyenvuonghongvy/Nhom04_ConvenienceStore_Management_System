@@ -1,0 +1,65 @@
+﻿@model convenience_store.Controllers.CustomerDetailViewModel
+
+@{
+    ViewBag.Title = "Chi tiết khách hàng";
+    Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+}
+
+<style>
+    .btn-cyan-outline {
+        color: #17a2b8;
+        border: 1px solid #17a2b8;
+        background-color: white;
+        padding: 6px 20px;
+        transition: 0.2s;
+    }
+
+        .btn-cyan-outline:hover {
+            background-color: #17a2b8;
+            color: white;
+            text-decoration: none;
+        }
+
+    .detail-label {
+        font-weight: bold;
+        color: #5a5c69;
+        width: 35%;
+    }
+</style>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 bg-white">
+        <h6 class="m-0 font-weight-bold text-primary">Thông tin chi tiết: @Model.FullName</h6>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <table class="table table-borderless">
+                    <tbody>
+                        <tr><td class="detail-label">Mã khách hàng:</td><td class="font-weight-bold">@Model.Code</td></tr>
+                        <tr><td class="detail-label">Họ và tên:</td><td class="font-weight-bold text-dark">@Model.FullName</td></tr>
+                        <tr><td class="detail-label">Số điện thoại:</td><td>@Model.Phone</td></tr>
+                        <tr><td class="detail-label">Email:</td><td>@Model.Email</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-md-6">
+                <table class="table table-borderless">
+                    <tbody>
+                        <tr><td class="detail-label">Địa chỉ:</td><td>@Model.Address</td></tr>
+                        <tr><td class="detail-label">Ngày tạo:</td><td>@(Model.CreatedAt.HasValue ? Model.CreatedAt.Value.ToString("dd/MM/yyyy HH:mm") : "---")</td></tr>
+                        <tr><td class="detail-label">Điểm tích lũy:</td><td class="text-success font-weight-bold h5">@Model.LoyaltyPoints</td></tr>
+                        <tr><td class="detail-label">Hạng thành viên:</td><td><span class="badge badge-info px-3 py-2">@Model.Tier</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <hr />
+        <div class="mt-2">
+            <a href="@Url.Action("CustomerList")" class="btn btn-cyan-outline">
+                <i class="fas fa-arrow-left"></i> Quay lại danh sách
+            </a>
+        </div>
+    </div>
+</div>

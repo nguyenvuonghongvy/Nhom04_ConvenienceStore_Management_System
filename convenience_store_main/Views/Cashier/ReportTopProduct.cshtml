@@ -1,0 +1,33 @@
+@model IEnumerable<convenience_store.Controllers.ReportProductViewModel>
+@{ ViewBag.Title = "Top sản phẩm"; Layout = "~/Views/Shared/_CashierLayout.cshtml"; }
+
+<h2 class="mb-4 text-primary font-weight-bold">Top sản phẩm bán chạy</h2>
+<div class="card shadow mb-4">
+    <div class="card-body">
+        @using (Html.BeginForm("ReportTopProduct", "Cashier", FormMethod.Get, new { @class = "form-inline mb-3" }))
+        {
+            <label class="mr-2">Top:</label><input type="number" name="top" value="@ViewBag.Top" class="form-control mr-3" style="width:70px" />
+            <label class="mr-2">Từ:</label><input type="date" name="fromDate" value="@(((DateTime)ViewBag.FromDate).ToString("yyyy-MM-dd"))" class="form-control mr-3" />
+            <label class="mr-2">Đến:</label><input type="date" name="toDate" value="@(((DateTime)ViewBag.ToDate).ToString("yyyy-MM-dd"))" class="form-control mr-2" />
+            <button class="btn btn-primary">Lọc</button>
+        }
+        <table class="table table-bordered table-striped">
+            <thead class="bg-primary text-white"><tr><th>STT</th><th>Tên sản phẩm</th><th>Số lượng bán</th><th>Doanh thu</th></tr></thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    int i = 1;
+                    foreach (var item in Model)
+                    {
+                        <tr><td>@i</td><td>@item.ProductName</td><td class="font-weight-bold">@item.Quantity</td><td>@string.Format("{0:N0} đ", item.Revenue)</td></tr>
+                        i++;
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="4" class="text-center py-4">Chưa có dữ liệu bán hàng.</td></tr>
+}
+            </tbody>
+        </table>
+    </div>
+</div>

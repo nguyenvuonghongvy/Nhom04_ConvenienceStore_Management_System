@@ -1,0 +1,204 @@
+﻿@{
+    Layout = null; /* Quan trọng: Để không bị lặp lại Layout */
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<style>
+    /* CSS Chatbot giữ nguyên */
+    .chat-widget-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        background-color: #00b7c7;
+        border-radius: 50%;
+        color: white;
+        border: none;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        cursor: pointer;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.3s;
+    }
+
+        .chat-widget-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-widget-btn i {
+            font-size: 28px;
+        }
+
+    .chat-widget-container {
+        position: fixed;
+        bottom: 100px;
+        right: 30px;
+        width: 360px;
+        height: 500px;
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+        display: flex;
+        flex-direction: column;
+        z-index: 9998;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+        transition: all 0.3s ease;
+    }
+
+        .chat-widget-container.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+    .chat-header-widget {
+        background: linear-gradient(135deg, #00b7c7, #009eac);
+        color: white;
+        padding: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-weight: bold;
+    }
+
+        .chat-header-widget .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+    .chat-box-widget {
+        flex: 1;
+        padding: 15px;
+        overflow-y: auto;
+        background-color: #f8f9fa;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .input-area-widget {
+        padding: 10px;
+        border-top: 1px solid #eee;
+        background: #fff;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+        .input-area-widget input {
+            flex: 1;
+            border-radius: 20px;
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            outline: none;
+        }
+
+    .btn-send-mini {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: #00b7c7;
+        color: white;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+    }
+
+    .msg-bubble {
+        max-width: 80%;
+        padding: 8px 12px;
+        border-radius: 15px;
+        font-size: 0.9rem;
+        word-wrap: break-word;
+    }
+
+        .msg-bubble.user {
+            align-self: flex-end;
+            background: #00b7c7;
+            color: white;
+            border-bottom-right-radius: 2px;
+        }
+
+        .msg-bubble.bot {
+            align-self: flex-start;
+            background: #e9ecef;
+            color: #333;
+            border-bottom-left-radius: 2px;
+        }
+</style>
+
+<button class="chat-widget-btn" onclick="toggleChat()">
+    <i class="bi bi-chat-dots-fill" id="chatIcon"></i>
+</button>
+
+<div class="chat-widget-container" id="chatContainer">
+    <div class="chat-header-widget">
+        <span><i class="bi bi-robot"></i> Trợ lý H2O</span>
+        <button class="close-btn" onclick="toggleChat()"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div id="chatBoxWidget" class="chat-box-widget">
+        <div class="msg-bubble bot">👋 Chào bạn! Bạn cần tìm món gì ngon hôm nay?</div>
+    </div>
+    <div class="input-area-widget">
+        <input type="text" id="userMsgWidget" placeholder="Hỏi gì đó..." autocomplete="off">
+        <button class="btn-send-mini" onclick="sendMsgWidget()"><i class="bi bi-send-fill"></i></button>
+    </div>
+</div>
+
+<script>
+    function toggleChat() {
+        var container = document.getElementById("chatContainer");
+        var icon = document.getElementById("chatIcon");
+        container.classList.toggle("active");
+        if (container.classList.contains("active")) {
+            icon.className = "bi bi-chevron-down";
+            setTimeout(() => document.getElementById("userMsgWidget").focus(), 300);
+        } else { icon.className = "bi bi-chat-dots-fill"; }
+    }
+
+    function sendMsgWidget() {
+        var input = document.getElementById("userMsgWidget");
+        var msg = input.value.trim();
+        if (!msg) return;
+        var box = document.getElementById("chatBoxWidget");
+
+        box.innerHTML += `<div class="msg-bubble user">${escapeHtml(msg)}</div>`;
+        input.value = "";
+        box.scrollTop = box.scrollHeight;
+
+        var loadingId = "load_" + Date.now();
+        box.innerHTML += `<div id="${loadingId}" class="msg-bubble bot">...</div>`;
+        box.scrollTop = box.scrollHeight;
+
+        fetch('@Url.Action("AskChef", "AI")', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'message=' + encodeURIComponent(msg)
+        })
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById(loadingId)?.remove();
+            var answer = data.success ? data.answer.replace(/\n/g, "<br>") : "Lỗi kết nối.";
+            box.innerHTML += `<div class="msg-bubble bot">${answer}</div>`;
+            box.scrollTop = box.scrollHeight;
+        })
+        .catch(() => {
+            document.getElementById(loadingId)?.remove();
+            box.innerHTML += `<div class="msg-bubble bot text-danger">Lỗi mạng.</div>`;
+        });
+    }
+    function escapeHtml(text) { return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    document.getElementById("userMsgWidget").addEventListener("keypress", function (e) { if (e.key === "Enter") sendMsgWidget(); });
+</script>

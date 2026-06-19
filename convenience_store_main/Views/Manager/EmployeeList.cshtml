@@ -1,0 +1,149 @@
+﻿@model IEnumerable<convenience_store_main.Models.employee>
+
+@{
+    ViewBag.Title = "Quản lý Nhân viên";
+    Layout = "~/Views/Shared/_ManagerLayout.cshtml";
+}
+
+<style>
+    /* CSS CHUNG CHO NÚT OUTLINE (NỀN TRẮNG - VIỀN MÀU) */
+    .btn-action {
+        font-weight: 500;
+        transition: all 0.2s ease-in-out;
+        background-color: white;
+        margin: 0 2px;
+    }
+
+    /* 1. Nút Chi tiết (Màu Cyan - Giữ nguyên) */
+    .btn-cyan-outline {
+        color: #17a2b8;
+        border: 1px solid #17a2b8;
+    }
+
+        .btn-cyan-outline:hover {
+            background-color: #17a2b8;
+            color: white;
+            text-decoration: none;
+        }
+
+    /* 2. Nút Sửa (Màu Vàng Cam - Style giống Chi tiết) */
+    .btn-warning-outline {
+        color: #f6c23e; /* Màu vàng cam */
+        border: 1px solid #f6c23e;
+    }
+
+        .btn-warning-outline:hover {
+            background-color: #f6c23e;
+            color: white;
+            text-decoration: none;
+        }
+
+    /* 3. Nút Xóa (Màu Đỏ - Style giống Chi tiết) */
+    .btn-danger-outline {
+        color: #e74a3b; /* Màu đỏ */
+        border: 1px solid #e74a3b;
+    }
+
+        .btn-danger-outline:hover {
+            background-color: #e74a3b;
+            color: white;
+            text-decoration: none;
+        }
+
+    /* Style thanh tìm kiếm */
+    .search-bar {
+        max-width: 400px;
+    }
+
+    .btn-search {
+        background-color: #17a2b8;
+        border: 1px solid #17a2b8;
+        color: white;
+    }
+
+        .btn-search:hover {
+            background-color: #138496;
+            color: white;
+        }
+</style>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 bg-white d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">Danh sách Nhân viên</h6>
+        <a href="@Url.Action("EmployeeCreate", "Manager")" class="btn btn-sm btn-cyan-outline btn-action">
+            <i class="fas fa-plus"></i> Thêm nhân viên
+        </a>
+    </div>
+
+    <div class="card-body">
+        <div class="mb-3">
+            @using (Html.BeginForm("EmployeeList", "Manager", FormMethod.Get, new { @class = "d-flex gap-2" }))
+            {
+                <div class="input-group search-bar">
+                    <input type="text" name="search" class="form-control"
+                           placeholder="Tìm theo Mã, Tên, SĐT..."
+                           value="@ViewBag.SearchTerm" autocomplete="off">
+                    <div class="input-group-append">
+                        <button class="btn btn-search" type="submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                if (!string.IsNullOrEmpty(ViewBag.SearchTerm))
+                {
+                    <a href="@Url.Action("EmployeeList", "Manager")" class="btn btn-secondary ml-2">Hủy</a>
+                }
+            }
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered align-middle">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Mã NV</th>
+                        <th>Họ tên</th>
+                        <th>Email</th>
+                        <th>SĐT</th>
+                        <th class="text-center" style="width: 220px;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="align-middle">@item.code_employee</td>
+                                <td class="font-weight-bold align-middle">@item.full_name</td>
+                                <td class="align-middle">@item.email</td>
+                                <td class="align-middle">@item.phone</td>
+                                <td class="text-center">
+                                    <a href="@Url.Action("EmployeeDetail", new { id = item.id })" class="btn btn-sm btn-cyan-outline btn-action">
+                                        Chi tiết
+                                    </a>
+
+                                    <a href="@Url.Action("EmployeeEdit", new { id = item.id })" class="btn btn-sm btn-warning-outline btn-action">
+                                        Sửa
+                                    </a>
+
+                                    <a href="@Url.Action("EmployeeDelete", new { id = item.id })" class="btn btn-sm btn-danger-outline btn-action"
+                                       onclick="return confirm('Bạn có chắc chắn muốn xóa nhân viên @item.full_name không?');">
+                                        Xóa
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted">
+                                Không tìm thấy nhân viên nào.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

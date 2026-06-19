@@ -1,0 +1,104 @@
+﻿@model IEnumerable<convenience_store_main.Models.sales_order>
+
+@{
+    ViewBag.Title = "Lịch sử đơn hàng";
+    Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+
+    bool canDetail = ViewBag.CanDetail ?? true;
+}
+
+<style>
+    .btn-cyan-outline {
+        color: #17a2b8;
+        border: 1px solid #17a2b8;
+        background-color: white;
+        font-weight: 500;
+        transition: 0.2s;
+        padding: 5px 10px;
+    }
+
+        .btn-cyan-outline:hover {
+            background-color: #17a2b8;
+            color: white;
+            text-decoration: none;
+        }
+
+    .table th {
+        background-color: #f8f9fc;
+        color: #4e73df;
+        vertical-align: middle;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+</style>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 bg-white">
+        <h6 class="m-0 font-weight-bold text-primary">Lịch sử bán hàng</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Mã đơn</th>
+                        <th>Ngày bán</th>
+                        <th>Khách hàng</th>
+                        <th>Thu ngân</th>
+                        <th class="text-right">Tổng tiền</th>
+                        <th class="text-center">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="font-weight-bold text-dark">
+                                    @item.code_sales_orders
+                                </td>
+
+                                <td>
+                                    @(item.sold_at.HasValue ? item.sold_at.Value.ToString("dd/MM/yyyy HH:mm") : "")
+                                </td>
+
+                                <td>
+                                    @(item.customer != null ? item.customer.full_name : "Khách lẻ")
+                                </td>
+
+                                <td>
+                                    @(item.employee != null ? item.employee.full_name : "N/A")
+                                </td>
+
+                                <td class="text-right text-danger font-weight-bold">
+                                    @string.Format("{0:N0} đ", item.total)
+                                </td>
+
+                                <td class="text-center">
+                                    @if (canDetail)
+                                    {
+                                        <a href="@Url.Action("OrderDetail", "Employee", new { id = item.id })" class="btn btn-sm btn-cyan-outline">
+                                            <i class="fas fa-eye"></i> Chi tiết
+                                        </a>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted">
+                                <i class="fas fa-inbox fa-3x mb-3"></i><br>
+                                Chưa có đơn hàng nào được tạo.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

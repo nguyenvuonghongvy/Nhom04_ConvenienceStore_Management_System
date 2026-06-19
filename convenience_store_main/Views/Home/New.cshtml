@@ -1,0 +1,61 @@
+﻿@{
+    ViewBag.Title = "Tin tức";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var newsList = new List<dynamic> {
+        new { Id = 1, Title = "Ra mắt sản phẩm nước khoáng thiên nhiên mới", Date = "05/11/2025", ImageUrl = "~/Images/other/tintuc_1.jpg", Description = "H2O Store giới thiệu dòng nước khoáng tinh khiết với công nghệ lọc hiện đại. Sản phẩm mang đến hương vị tự nhiên và tốt cho sức khỏe, phù hợp mọi lứa tuổi." },
+        new { Id = 2, Title = "Ưu đãi lớn tháng 11 – Giảm 20% cho đơn hàng online", Date = "01/11/2025", ImageUrl = "~/Images/other/tintuc_2.jpg", Description = "Đặt hàng online ngay hôm nay để nhận ưu đãi giảm giá 20% cùng quà tặng hấp dẫn. Chương trình chỉ áp dụng trong tháng 11, nhanh tay lên!" },
+        new { Id = 3, Title = "Chiến dịch “Uống sạch sống xanh” cùng H2O Store", Date = "25/10/2025", ImageUrl = "~/Images/other/tintuc_3.jpg", Description = "H2O Store khuyến khích người tiêu dùng sử dụng bình nước tái sử dụng, góp phần bảo vệ môi trường và chung tay vì cộng đồng xanh." },
+        new { Id = 4, Title = "H2O Store tham gia ngày hội môi trường", Date = "20/10/2025", ImageUrl = "~/Images/other/tintuc_4.png", Description = "Chúng tôi tham gia ngày hội môi trường tại TP.HCM, kết nối cùng cộng đồng và lan tỏa thông điệp bảo vệ hành tinh xanh." },
+        new { Id = 5, Title = "Ra mắt bình nước tái sử dụng mới", Date = "15/10/2025", ImageUrl = "~/Images/other/tintuc_5.jpg", Description = "Bình nước tái sử dụng mới với thiết kế tiện lợi, thân thiện với môi trường, giúp người dùng dễ dàng mang theo mọi nơi." },
+        new { Id = 6, Title = "Chương trình khách hàng thân thiết tháng 10", Date = "10/10/2025", ImageUrl = "~/Images/other/tintuc_6.jpg", Description = "H2O Store tri ân khách hàng thân thiết với nhiều ưu đãi hấp dẫn và quà tặng đặc biệt, áp dụng trong tháng 10." },
+        new { Id = 7, Title = "H2O Store hợp tác cùng quỹ bảo vệ rừng", Date = "05/10/2025", ImageUrl = "~/Images/other/tintuc_7.jpg", Description = "Chúng tôi hợp tác cùng quỹ bảo vệ rừng để trồng cây và nâng cao ý thức bảo vệ thiên nhiên, góp phần giảm biến đổi khí hậu." },
+        new { Id = 8, Title = "Khảo sát trải nghiệm khách hàng online", Date = "01/10/2025", ImageUrl = "~/Images/other/tintuc_8.jpg", Description = "H2O Store tiến hành khảo sát trải nghiệm khách hàng để nâng cao chất lượng dịch vụ và đáp ứng tốt hơn nhu cầu của người tiêu dùng." },
+        new { Id = 9, Title = "Tặng bình nước miễn phí cho khách hàng đầu tiên", Date = "25/09/2025", ImageUrl = "~/Images/other/tintuc_9.jpg", Description = "Nhằm tri ân khách hàng, H2O Store tặng bình nước miễn phí cho 100 khách hàng đầu tiên khi đặt hàng online, nhanh tay nhận quà." },
+        new { Id = 10, Title = "Chiến dịch “Uống sạch – Giữ xanh” lan tỏa cộng đồng", Date = "20/09/2025", ImageUrl = "~/Images/other/tintuc_10.jpg", Description = "Chiến dịch kêu gọi cộng đồng sử dụng nước sạch, giảm nhựa dùng một lần và nâng cao nhận thức bảo vệ môi trường." },
+        new { Id = 11, Title = "Ưu đãi đặc biệt cuối tháng 9", Date = "15/09/2025", ImageUrl = "~/Images/other/tintuc_11.jpg", Description = "Cuối tháng 9, khách hàng đặt mua sản phẩm trên website sẽ nhận ưu đãi hấp dẫn, cùng nhiều quà tặng đặc biệt từ H2O Store." },
+        new { Id = 12, Title = "Sự kiện ra mắt sản phẩm mùa thu", Date = "10/09/2025", ImageUrl = "~/Images/other/tintuc_12.jpg", Description = "H2O Store tổ chức sự kiện ra mắt sản phẩm mùa thu, giới thiệu các dòng nước khoáng mới và trải nghiệm trực tiếp cho khách tham dự." },
+        new { Id = 13, Title = "H2O Store tham gia hội chợ thương mại", Date = "05/09/2025", ImageUrl = "~/Images/other/tintuc_13.jpg", Description = "Chúng tôi tham gia hội chợ thương mại quốc tế, trưng bày sản phẩm, kết nối đối tác và mang đến trải nghiệm mua sắm hiện đại." },
+        new { Id = 14, Title = "Khuyến mãi đặc biệt: Mua 1 tặng 1", Date = "01/09/2025", ImageUrl = "~/Images/other/tintuc_14.jpg", Description = "Chương trình khuyến mãi Mua 1 Tặng 1 áp dụng cho tất cả sản phẩm nước khoáng, mang đến cơ hội trải nghiệm sản phẩm với giá ưu đãi." }
+    };
+
+    int pageSize = 3;
+    int page = 1;
+    if (!string.IsNullOrEmpty(Request.QueryString["page"]))
+    {
+        page = int.Parse(Request.QueryString["page"]);
+    }
+    int totalPages = (int)Math.Ceiling((double)newsList.Count / pageSize);
+    var pagedNews = newsList.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+}
+
+<link href="~/Content/news.css" rel="stylesheet" />
+
+<div class="news-wrapper">
+
+    @foreach (var item in pagedNews)
+    {
+        <div class="news-row">
+            <img src="@Url.Content(item.ImageUrl)" alt="@item.Title" />
+            <div class="news-info">
+                <h3>@item.Title</h3>
+                <p class="news-date">@item.Date</p>
+                <p class="news-desc">@item.Description</p>
+            </div>
+        </div>
+    }
+
+    <div class="pagination">
+        @for (int i = 1; i <= totalPages; i++)
+        {
+            if (i == page)
+            {
+                <span class="active">@i</span>
+            }
+            else
+            {
+                <a href="?page=@i">@i</a>
+            }
+        }
+    </div>
+</div>

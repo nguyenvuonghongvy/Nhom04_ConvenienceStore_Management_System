@@ -1,0 +1,160 @@
+﻿@model System.Data.DataTable
+@{
+    ViewBag.Title = "Quản lý Sản phẩm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1 class="page-title">Quản lý Sản phẩm</h1>
+<link href="~/Content/admin-products.css" rel="stylesheet" />
+@section Scripts {
+    <script src="~/Scripts/admin-product.js"></script>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+@if (TempData["SuccessAddProduct"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessAddProduct"]</div>
+}
+
+<div class="mb-3">
+    <a href="@Url.Action("AddProducts", "Admin")" class="btn btn-primary" style="background-color:#00b7c7; border:none;">
+        Thêm sản phẩm mới
+    </a>
+</div>
+<div class="d-flex justify-content-between mb-3">
+    <!-- Thanh tìm kiếm -->
+    <input type="text" id="searchInput" class="form-control w-50" placeholder="Tìm kiếm sản phẩm theo tên hoặc mã...">
+</div>
+<table class="table table-striped table-hover table-bordered align-middle">
+    <thead class="table-dark" style="background-color:#00b7c7;">
+        <tr>
+            <th>ID</th>
+            <th>SKU</th>
+            <th>Mã sản phẩm</th>
+            <th>Hình ảnh</th>
+            <th>Tên sản phẩm</th>
+            <th>Danh mục</th>
+            <th>Thương hiệu</th>
+            <th>Đơn vị</th>
+            <th>Tồn tối thiểu</th>
+            <th>Trạng thái</th>
+            <th>Giá nhập</th>
+            <th>Giá bán</th>
+            <th>Ngày tạo</th>
+            <th>Ngày cập nhật</th>
+            <th>Mô tả</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Rows.Count > 0)
+        {
+            foreach (System.Data.DataRow row in Model.Rows)
+            {
+                <tr>
+                    <td>@row["id"]</td>
+                    <td>@row["sku"]</td>
+                    <td>@row["code_product"]</td>
+                    <td style="width:120px;">
+                        @{
+                            var imageFile = row["image"] != DBNull.Value && !string.IsNullOrEmpty(row["image"].ToString())
+                                            ? row["image"].ToString()
+                                            : "1_caphesuahighland.jpg";
+                            var imagePath = Url.Content(imageFile);
+                        }
+                        <img src="@imagePath" alt="@row["tag"]" class="img-fluid rounded" style="max-height:100px; border:2px solid #00b7c7;" />
+                    </td>
+                    <td>@row["tag"]</td>
+                    <td>@row["category_name"]</td>
+                    <td>@row["brand"]</td>
+                    <td>@row["unit_name"]</td>
+                    <td>@row["reoder_level"]</td>
+                    <td>
+                        @{
+                            bool active = row["actived"] != DBNull.Value && (bool)row["actived"];
+                        }
+                        @if (active)
+                        {
+                            <span class="badge bg-success">Hoạt động</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Ngưng hoạt động</span>
+                        }
+                    </td>
+                    <td>@String.Format("{0:N0}", row["cost_price"])</td>
+                    <td>@String.Format("{0:N0}", row["sale_price"])</td>
+                    <td>@(row["created_at"] != DBNull.Value ? ((DateTime)row["created_at"]).ToString("dd/MM/yyyy") : "-")</td>
+                    <td>@(row["updated_at"] != DBNull.Value ? ((DateTime)row["updated_at"]).ToString("dd/MM/yyyy") : "-")</td>
+                    <td>@row["descriptions"]</td>
+                    <td>
+                        <button type="button" class="btn btn-outline-info btn-sm w-100 mb-2"
+                                onclick="openEditModal('@row["id"]', '@row["tag"]', '@row["brand"]', '@row["sale_price"]', '@row["cost_price"]', '@row["code_product"]', '@row["descriptions"]')">
+                            Sửa
+                        </button>
+                        <button type="button" class="btn btn-outline-info btn-sm w-100 mb-2"
+                                onclick="openDeleteModal('@row["id"]', '@row["tag"]')">
+                            Xóa
+                        </button>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="16" class="text-center">Chưa có sản phẩm nào.</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div id="deleteModal" class="modal-delete">
+    <div class="modal-content-delete">
+        <h4>Xóa sản phẩm</h4>
+        <p id="deleteModalText">Bạn có chắc chắn muốn xóa sản phẩm này không?</p>
+        <form id="deleteForm" method="post" action="@Url.Action("DeleteProducts","Admin")">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" id="deleteProductId" />
+            <button type="submit" class="btn btn-danger" style="background-color:#00b7c7;border:none;">Xác nhận</button>
+            <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">Hủy</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Chỉnh sửa -->
+<div id="editModal" class="modal-edit">
+    <div class="modal-content-edit">
+        <h4>Chỉnh sửa sản phẩm</h4>
+        <form id="editForm" method="post" action="@Url.Action("EditPostProducts","Admin")" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+            <input type="hidden" id="editProductId" name="id" />
+
+            <div class="form-group">
+                <label for="editTag">Tên sản phẩm</label>
+                <input type="text" id="editTag" name="tag" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label for="editBrand">Thương hiệu</label>
+                <input type="text" id="editBrand" name="brand" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label for="editCostPrice">Giá vốn</label>
+                <input type="number" id="editCostPrice" name="cost_price" class="form-control" step="0.01" />
+            </div>
+            <div class="form-group">
+                <label for="editSalePrice">Giá bán</label>
+                <input type="number" id="editSalePrice" name="sale_price" class="form-control" step="0.01" />
+            </div>
+            <div class="form-group">
+                <label for="editDescriptions">Mô tả</label>
+                <textarea id="editDescriptions" name="descriptions" class="form-control"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-success" style="background-color:#00b7c7;border:none;">Cập nhật</button>
+            <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Hủy</button>
+        </form>
+    </div>
+</div>

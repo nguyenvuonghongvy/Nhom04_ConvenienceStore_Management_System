@@ -1,0 +1,41 @@
+﻿.page-title {
+    color: #00b7c7;
+    margin-bottom: 20px;
+}
+
+table th {
+    color: #fff;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0,183,199,0.1);
+}
+
+.btn-primary:hover {
+    background-color: #009aa2;
+}
+
+.badge {
+    font-size: 0.9rem;
+}
+
+.modal-delete, .modal-edit {
+    display: none; /* mặc định ẩn */
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content-delete, .modal-content-edit {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    width: 400px;
+    max-width: 90%;
+}

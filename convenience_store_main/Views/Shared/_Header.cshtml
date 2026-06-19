@@ -1,0 +1,117 @@
+﻿<link href="~/Content/header.css" rel="stylesheet">
+@using convenience_store_main.Models;
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<header class="site-header border-bottom bg-white">
+    <nav class="navbar navbar-expand-lg navbar-light container py-2">
+        <div class="d-flex align-items-center w-100 justify-content-between">
+
+            <!-- Logo + Brand -->
+            <a class="navbar-brand d-flex align-items-center" href="@Url.Action("Index", "Home")">
+                <img src="@Url.Content("~/Images/other/logo.jpg")" alt="H2O STORE" class="brand-logo me-2" style="height:50px;" />
+            </a>
+
+            <!-- Nút menu 3 gạch (mobile) -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Menu collapsible -->
+            <div class="collapse navbar-collapse" id="mainNavbar">
+
+                <!-- Main Menu -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">@Html.ActionLink("Giới thiệu", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li class="nav-item dropdown">
+                        @Html.ActionLink("Sản phẩm", "Index", "Product", new { area = "" }, new { @class = "nav-link dropdown-toggle", id = "navbarDropdown", role = "button", @data_toggle = "dropdown", @aria_expanded = "false" })
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center" href="@Url.Action("Index", "Product", new { category = "food" })">
+                                    <svg width="18" height="18" fill="none" class="me-2" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M4 2v9a2 2 0 0 0 2 2h1v9m13-20v9a2 2 0 0 1-2 2h-1v9" stroke="#00b7c7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M9 2v5M15 2v5" stroke="#00b7c7" stroke-width="1.5" stroke-linecap="round" />
+                                    </svg>
+                                    Thức ăn
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center" href="@Url.Action("Index", "Product", new { category = "drink" })">
+                                    <svg width="18" height="18" fill="#00b7c7" class="me-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                        <path d="M6 2h12l-1 20H7L6 2z" stroke="#00b7c7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    Đồ uống
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center" href="@Url.Action("Index", "Product", new { category = "service" })">
+                                    <svg width="18" height="18" fill="#00b7c7" class="me-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                        <path d="M4 7h16M4 12h16M4 17h16" stroke="#00b7c7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    Dịch vụ
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">@Html.ActionLink("Liên hệ", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("Tin tức", "New", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("Cửa hàng", "Index", "Store", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("Đơn hàng", "MyOrders", "Cart", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("Trợ lý AI", "Index", "AI", new { area = "" }, new { @class = "nav-link" })</li>
+
+                </ul>
+
+                <!-- Right side: Cart + User -->
+                <div class="d-flex align-items-center flex-column flex-lg-row ms-auto">
+                    <a href="@Url.Action("Index", "Cart")"
+                       class="nav-link d-flex align-items-center mb-2 mb-lg-0 me-lg-3" title="Giỏ hàng">
+
+                        <span class="cart-icon-wrapper">
+                            <span id="cartCountBadge">
+                                @((TempData["CartCount"] ?? (Session["Cart"] as List<Cart>)?.Sum(i => i.Quantity) ?? 0))
+                            </span>
+
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="me-1" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 6h15l-1.5 9h-11L6 6z" stroke="#111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                                <circle cx="10" cy="20" r="1" fill="#111" />
+                                <circle cx="18" cy="20" r="1" fill="#111" />
+                            </svg>
+                        </span>
+
+                        Giỏ hàng
+                    </a>
+                    @if (!User.Identity.IsAuthenticated)
+                    {
+                        <div class="d-flex flex-column flex-lg-row align-items-center">
+                            <a class="auth-btn login me-lg-2 mb-2 mb-lg-0" href="@Url.Action("Login", "Account")">Đăng nhập</a>
+                            <a class="auth-btn register" href="@Url.Action("Register", "Account")">Đăng ký</a>
+                        </div>
+                    }
+                    else
+                    {
+                        <ul class="navbar-nav">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="accountDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Xin chào, <strong>@User.Identity.Name</strong>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="accountDropdown">
+                                    <li>
+                                        <a class="dropdown-item" href="@Url.Action("Profile", "Account")">Tài khoản</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="@Url.Action("Logout", "Account")">Đăng xuất</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    }
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- Scripts Bootstrap 5 -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="~/Scripts/header.js"></script>
+

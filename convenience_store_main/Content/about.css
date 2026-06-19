@@ -1,0 +1,136 @@
+﻿/* === GENERAL PAGE WRAPPER === */
+.about-wrapper {
+    margin-top: 120px; /* đảm bảo khoảng cách header đều trên mọi trang */
+}
+
+/* === HERO SECTION === */
+.about-hero {
+    background: #e6f9ff;
+    padding: 80px 0;
+}
+
+    .about-hero .inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        padding: 0 16px;
+    }
+
+    .about-hero .logo img {
+        max-width: 240px;
+        width: 100%;
+    }
+
+    .about-hero .text {
+        max-width: 620px;
+        color: #0b7f8a;
+    }
+
+        .about-hero .text h2 {
+            font-weight: 700;
+            color: #0b7f8a;
+            margin-bottom: 12px;
+        }
+
+    .about-hero .circle-img {
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        overflow: hidden;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+        flex-shrink: 0;
+    }
+
+        .about-hero .circle-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+/* === SECTION SEPARATOR === */
+.section-sep {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .section-sep .diamond {
+        width: 28px;
+        height: 28px;
+        transform: rotate(45deg);
+        background: #f3f6f8;
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
+        margin-top: -14px;
+    }
+
+/* === CONTENT BLOCKS === */
+.about-block {
+    padding: 80px 0;
+}
+
+    .about-block .inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 36px;
+        padding: 0 16px;
+    }
+
+    .about-block .text {
+        flex: 1;
+    }
+
+    .about-block .image {
+        flex: 1;
+        text-align: center;
+    }
+
+        .about-block .image img {
+            max-width: 420px;
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+        }
+
+/* === BACKGROUNDS === */
+.bg-lightblue {
+    background: #f0fbff;
+}
+
+.bg-gray {
+    background: #fafafa;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 767.98px) {
+    .about-hero .inner,
+    .about-block .inner {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .about-hero .circle-img {
+        width: 160px;
+        height: 160px;
+        margin-bottom: 12px;
+    }
+
+    .about-hero .logo img {
+        max-width: 200px;
+        margin-bottom: 8px;
+    }
+
+    .about-hero .text,
+    .about-block .text {
+        padding: 0 8px;
+    }
+
+    .about-wrapper {
+        margin-top: 100px;
+    }
+}

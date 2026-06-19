@@ -1,0 +1,74 @@
+@model convenience_store_main.Models.purchase_order
+
+@{
+    ViewBag.Title = "Chi tiết Đơn đặt hàng";
+    Layout = "~/Views/Shared/_WarehouseLayout.cshtml";
+
+    // Lấy danh sách sản phẩm từ ViewBag
+    var items = ViewBag.OrderItems as List<convenience_store_main.Models.purchase_order_item>;
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 bg-white d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">
+            Chi tiết đơn hàng: @Model.code_purchase_orders
+        </h6>
+        <span class="badge @(Model.status_purchase == "Completed" ? "bg-success" : "bg-warning text-dark")">
+            @(Model.status_purchase ?? "---")
+        </span>
+    </div>
+
+    <div class="card-body">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <p><strong>Ngày đặt:</strong> @(Model.order_date.HasValue ? Model.order_date.Value.ToString("dd/MM/yyyy") : "")</p>
+                <p><strong>Nhà cung cấp:</strong> @(Model.supplier != null ? Model.supplier.tag : "N/A")</p>
+                <p><strong>Kho nhận:</strong> @(Model.store != null ? Model.store.tag : "N/A")</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Ngày dự kiến:</strong> @(Model.expected_date.HasValue ? Model.expected_date.Value.ToString("dd/MM/yyyy") : "")</p>
+                <p><strong>Ghi chú:</strong> @Model.note</p>
+                <p><strong>Tổng tiền:</strong> <span class="text-danger font-weight-bold">@string.Format("{0:N0} đ", Model.total)</span></p>
+            </div>
+        </div>
+
+        <h5 class="text-secondary font-weight-bold mb-3">Danh sách sản phẩm</h5>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="bg-info text-white">
+                    <tr>
+                        <th>Mã SP</th>
+                        <th>Tên sản phẩm</th>
+                        <th class="text-center">Số lượng</th>
+                        <th class="text-right">Đơn giá</th>
+                        <th class="text-right">Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (items != null && items.Count > 0)
+                    {
+                        foreach (var item in items)
+                        {
+                            <tr>
+                                <td>@(item.product != null ? item.product.code_product : "-")</td>
+                                <td class="font-weight-bold">@(item.product != null ? item.product.tag : "Sản phẩm lỗi")</td>
+                                <td class="text-center">@item.quantity</td>
+                                <td class="text-right">@string.Format("{0:N0}", item.unit_price)</td>
+                                <td class="text-right">@string.Format("{0:N0}", item.line_total)</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted">Chưa có sản phẩm nào.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <hr />
+        <a href="@Url.Action("PurchaseOrders")" class="btn btn-secondary">Quay lại danh sách</a>
+    </div>
+</div>

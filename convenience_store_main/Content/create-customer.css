@@ -1,0 +1,45 @@
+﻿/* Container form */
+.row.g-3 {
+    margin-top: 20px;
+}
+
+/* Form labels */
+.form-label {
+    font-weight: 600;
+    color: #333;
+}
+
+/* Inputs */
+.form-control, .form-select {
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* Textarea */
+textarea.form-control {
+    resize: none;
+}
+
+/* Buttons */
+button.btn-primary {
+    background-color: #00b7c7;
+    border: none;
+}
+
+button.btn-secondary {
+    background-color: #6c757d;
+    border: none;
+}
+
+/* Validation messages */
+.text-danger {
+    font-size: 0.875rem;
+}
+
+/* Responsive spacing */
+@media (max-width: 768px) {
+    .col-md-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}

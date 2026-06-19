@@ -1,0 +1,151 @@
+﻿@model IEnumerable<convenience_store_main.Models.product>
+
+@{
+    ViewBag.Title = "Danh sách Sản phẩm";
+    Layout = "~/Views/Shared/_ManagerLayout.cshtml";
+}
+
+<style>
+    /* CSS CHUNG CHO CÁC NÚT (Nền trắng, Viền màu) */
+    .btn-action {
+        font-weight: 500;
+        transition: 0.2s;
+        background-color: white;
+        margin: 0 2px;
+    }
+
+    /* 1. Nút Chi tiết & Thêm mới & Tìm kiếm (Màu Cyan) */
+    .btn-cyan-outline {
+        color: #17a2b8;
+        border: 1px solid #17a2b8;
+    }
+
+        .btn-cyan-outline:hover {
+            background-color: #17a2b8;
+            color: white;
+            text-decoration: none;
+        }
+
+    /* 2. Nút Sửa (Màu Vàng) */
+    .btn-warning-outline {
+        color: #f6c23e;
+        border: 1px solid #f6c23e;
+    }
+
+        .btn-warning-outline:hover {
+            background-color: #f6c23e;
+            color: white;
+            text-decoration: none;
+        }
+
+    /* 3. Nút Xóa (Màu Đỏ) */
+    .btn-danger-outline {
+        color: #e74a3b;
+        border: 1px solid #e74a3b;
+    }
+
+        .btn-danger-outline:hover {
+            background-color: #e74a3b;
+            color: white;
+            text-decoration: none;
+        }
+
+    /* Style thanh tìm kiếm */
+    .search-bar {
+        max-width: 500px;
+    }
+
+    .btn-search {
+        background-color: #17a2b8;
+        border: 1px solid #17a2b8;
+        color: white;
+    }
+
+        .btn-search:hover {
+            background-color: #138496;
+            color: white;
+        }
+</style>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 bg-white d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">Danh mục Sản phẩm</h6>
+        @*<a href="@Url.Action("ProductCreate", "Manager")" class="btn btn-sm btn-cyan-outline btn-action">
+            <i class="fas fa-plus"></i> Thêm sản phẩm
+        </a>*@
+    </div>
+
+    <div class="card-body">
+        <div class="mb-3">
+            @using (Html.BeginForm("ProductList", "Manager", FormMethod.Get, new { @class = "d-flex gap-2" }))
+            {
+                <div class="input-group search-bar">
+                    <input type="text" name="search" value="@ViewBag.SearchTerm"
+                           class="form-control"
+                           placeholder="Nhập tên hoặc mã sản phẩm..." autocomplete="off">
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-search">
+                            <i class="fas fa-search"></i> Tìm
+                        </button>
+                    </div>
+                </div>
+
+                if (!string.IsNullOrEmpty(ViewBag.SearchTerm))
+                {
+                    <a href="@Url.Action("ProductList", "Manager")" class="btn btn-secondary">Hủy lọc</a>
+                }
+            }
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered align-middle">
+                <thead class="thead-light">
+                    <tr>
+                        <th style="width: 100px;">Mã SP</th>
+                        <th>Tên sản phẩm</th>
+                        <th class="text-right">Giá vốn</th>
+                        <th class="text-right">Giá bán</th>
+                        <th class="text-center" style="width: 220px;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.code_product</td>
+                                <td class="font-weight-bold">@item.tag</td>
+                                <td class="text-right">@string.Format("{0:N0}", item.cost_price)</td>
+                                <td class="text-right text-danger font-weight-bold">@string.Format("{0:N0}", item.sale_price)</td>
+                                <td class="text-center">
+                                    <a href="@Url.Action("ProductDetail", new { id = item.id })" class="btn btn-sm btn-cyan-outline btn-action">
+                                        Chi tiết
+                                    </a>
+
+                                    <a href="@Url.Action("ProductEdit", new { id = item.id })" class="btn btn-sm btn-warning-outline btn-action">
+                                        Sửa
+                                    </a>
+
+                                    <a href="@Url.Action("ProductDelete", new { id = item.id })" class="btn btn-sm btn-danger-outline btn-action"
+                                       onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm @item.tag không?');">
+                                        Xóa
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted">
+                                <i class="fas fa-box-open fa-2x mb-3"></i><br>
+                                Không tìm thấy sản phẩm nào.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

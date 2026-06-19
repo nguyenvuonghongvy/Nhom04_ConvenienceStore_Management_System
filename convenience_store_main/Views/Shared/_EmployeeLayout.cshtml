@@ -1,0 +1,40 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - Nhân viên</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/Content/admin.css" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">H2O Nhân viên</div>
+
+        <a href="@Url.Action("Dashboard","Employee")">Dashboard</a>
+
+        <a href="@Url.Action("CustomerList","Employee")">Quản lý Khách hàng</a>
+        <a href="@Url.Action("ProductList","Employee")">Danh sách Sản phẩm</a>
+        <a href="@Url.Action("OrderCreate","Employee")">Bán hàng (POS)</a>
+        <a href="@Url.Action("OrderList","Employee")">Lịch sử đơn hàng</a>
+    </div>
+
+    <div class="header">
+        <h2>Nhân viên Dashboard</h2>
+        <span style="font-weight: bold; color: #00b7c7;">Xin chào, @User.Identity.Name</span>
+        <div class="logout">
+            <a href="@Url.Action("Logout","Employee")">Logout</a>
+        </div>
+    </div>
+
+    <div class="content">
+        @RenderBody()
+    </div>
+
+    <script src="~/Scripts/admin-layout.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,230 @@
+﻿/* === Layout tổng thể === */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #fff;
+    overflow-x: hidden;
+}
+
+/* === Container chuẩn Full HD === */
+.container {
+    max-width: 1320px; /* căn theo màn hình full hd */
+}
+
+/* === HEADER === */
+.site-header {
+    background: #fff;
+    border-bottom: 1px solid #e9ecef;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    padding-top: .6rem;
+    padding-bottom: .6rem;
+    height: auto;
+    min-height: 70px;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand span {
+    font-size: 1.2rem;
+    color: #00b7c7;
+}
+
+/* === SEARCH === */
+.header-search {
+    max-width: 420px;
+    width: 100%;
+}
+
+.auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.auth-btn {
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.25s ease;
+    text-transform: none;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+}
+
+    .auth-btn.login {
+        color: #00b7c7;
+        border: 1px solid #00b7c7;
+        background: white;
+    }
+
+        .auth-btn.login:hover {
+            background-color: #00b7c7;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+    .auth-btn.register {
+        background-color: #00b7c7;
+        color: white;
+        border: 1px solid #00b7c7;
+    }
+
+        .auth-btn.register:hover {
+            background-color: white;
+            color: #00b7c7;
+            transform: translateY(-1px);
+        }
+
+/* === FOOTER === */
+.site-footer {
+    border-top: 6px solid #00b7c7;
+    background: #fff;
+    color: #111;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+    .site-footer .footer-top {
+        padding: 40px 0 20px;
+    }
+
+    .site-footer h5 {
+        font-weight: 700;
+        font-size: 16px;
+        margin-bottom: 14px;
+        color: #00b7c7;
+    }
+
+    .site-footer p, .site-footer li {
+        color: #555;
+        font-size: 14px;
+    }
+
+    .site-footer .policies ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .site-footer .bottom-note {
+        border-top: 1px solid #eee;
+        margin-top: 20px;
+        padding-top: 20px;
+        font-size: 13px;
+        color: #333;
+    }
+
+/* === RESPONSIVE HEADER === */
+
+/* Tablet: dưới 992px */
+@media (max-width: 991.98px) {
+    .navbar-nav {
+        display: none !important;
+    }
+
+    .navbar-toggler {
+        display: inline-block;
+        border: none;
+        background: none;
+        font-size: 1.4rem;
+    }
+
+    .form-inline {
+        display: none !important;
+    }
+
+    .navbar-brand {
+        margin: 0 auto;
+    }
+
+    .btn {
+        padding: .4rem .8rem;
+        font-size: .9rem;
+    }
+}
+
+/* Mobile: dưới 576px */
+@media (max-width: 575.98px) {
+    .navbar {
+        padding-top: .4rem;
+        padding-bottom: .4rem;
+    }
+
+    .navbar-brand img {
+        height: 32px;
+    }
+
+    .navbar-brand span {
+        font-size: 1rem;
+    }
+
+    a[title="Giỏ hàng"] {
+        font-size: 0;
+    }
+
+        a[title="Giỏ hàng"] svg {
+            margin-right: 0;
+        }
+
+    .dropdown-menu {
+        min-width: 140px;
+        font-size: .9rem;
+    }
+}
+
+/* === RESPONSIVE FOOTER === */
+@media (max-width: 768px) {
+    .site-footer .col-md-3 {
+        margin-bottom: 24px;
+    }
+
+    .site-footer .footer-top {
+        text-align: center;
+    }
+
+    .site-footer .social-icons {
+        justify-content: center;
+    }
+}
+
+.navbar .dropdown-menu {
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border: none;
+    min-width: 180px;
+    padding: .5rem 0;
+}
+
+.nav-item.dropdown:hover .dropdown-menu {
+    display: block;
+    margin-top: 0;
+}
+
+.navbar .dropdown-item {
+    padding: 0.6rem 1rem;
+    transition: background 0.2s, color 0.2s;
+}
+
+    .navbar .dropdown-item:hover {
+        background-color: #99e6eb;
+        color: #fff;
+    }
+
+.dropdown-item img,
+.dropdown-item svg {
+    transition: transform 0.2s ease;
+}
+
+.dropdown-item:hover img,
+.dropdown-item:hover svg {
+    transform: scale(1.5);
+}
+.site-header img {
+    max-height: 50px;
+    width: auto;
+}
+

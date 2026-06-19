@@ -1,0 +1,120 @@
+﻿/* admin-employees.css */
+
+/* ===== Bảng Employees ===== */
+#employeesTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    #employeesTable th,
+    #employeesTable td {
+        text-align: center;
+        vertical-align: middle;
+        padding: 8px;
+    }
+
+    #employeesTable th {
+        background-color: #00b7c7;
+        color: #fff;
+    }
+
+    #employeesTable tbody tr:hover {
+        background-color: #f1f1f1;
+    }
+
+    /* Nút trong bảng */
+    #employeesTable button {
+        padding: 4px 6px;
+        font-size: 0.85rem;
+    }
+
+/* ===== Input tìm kiếm ===== */
+#searchInput {
+    padding: 6px 10px;
+    font-size: 0.9rem;
+}
+
+/* ===== Nền mờ modal ===== */
+.modal-edit,
+.modal-delete {
+    position: fixed;
+    z-index: 1050;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: flex; /* flex để căn giữa */
+    align-items: center; /* căn giữa theo chiều dọc */
+    justify-content: center; /* căn giữa theo chiều ngang */
+    background-color: rgba(0, 0, 0, 0.5);
+    overflow: auto;
+}
+
+/* ===== Nội dung modal ===== */
+.modal-content-edit,
+.modal-content-delete {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    width: 400px;
+    max-width: 90%;
+    box-shadow: 0 5px 15px rgba(0,0,0,.5);
+    box-sizing: border-box; /* tránh tràn nội dung */
+}
+
+    /* Tiêu đề modal */
+    .modal-content-edit h4,
+    .modal-content-delete h4 {
+        margin-bottom: 15px;
+        color: #00b7c7;
+        text-align: center;
+    }
+
+    /* Form input trong modal */
+    .modal-content-edit .form-control,
+    .modal-content-delete .form-control {
+        margin-bottom: 10px;
+        font-size: 0.9rem;
+    }
+
+    /* Nút modal */
+    .modal-content-edit button,
+    .modal-content-delete button {
+        margin-top: 10px;
+    }
+
+    /* Nút xác nhận */
+    .modal-content-edit .btn-success,
+    .modal-content-delete .btn-danger {
+        background-color: #00b7c7;
+        border: none;
+        width: 100%;
+    }
+
+    /* Nút hủy */
+    .modal-content-edit .btn-secondary,
+    .modal-content-delete .btn-secondary {
+        background-color: #6c757d;
+        border: none;
+        width: 100%;
+        margin-top: 5px;
+    }
+
+/* Responsive nhỏ */
+@media (max-width: 500px) {
+    #searchInput {
+        width: 100%;
+    }
+
+    .modal-content-edit,
+    .modal-content-delete {
+        width: 95%;
+        padding: 15px;
+    }
+
+    #employeesTable th,
+    #employeesTable td {
+        font-size: 0.8rem;
+        padding: 6px;
+    }
+}

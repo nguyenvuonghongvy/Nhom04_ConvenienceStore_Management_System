@@ -1,0 +1,280 @@
+﻿@{
+    ViewBag.Title = "Đăng ký tài khoản";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* ====== Tổng thể ====== */
+    body {
+        background: linear-gradient(to bottom, #d9f7ff, #f8fdff);
+        font-family: "Segoe UI", sans-serif;
+        margin: 0;
+    }
+
+    /* ====== Ẩn giỏ hàng, tìm kiếm, sản phẩm, kho ====== */
+    a[href*="Cart"],
+    a[href*="GioHang"],
+    .nav-link[title="Giỏ hàng"],
+    input[type="search"],
+    button.btn.btn-outline-secondary,
+    .nav-link[title="Kho hàng"],
+    .nav-link[title="Sản phẩm"],
+    a[href*="Search"],
+    a[href*="Product"],
+    a[href*="Warehouse"] {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    /* ====== Bố cục chính ====== */
+    .register-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .register-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        width: 100%;
+        max-width: 380px;
+        padding: 32px 26px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .register-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+        }
+
+    /* ====== Header ====== */
+    .register-logo {
+        width: 70px;
+        margin-bottom: 10px;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .register-header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+        .register-header h2 {
+            color: #00b7c7;
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .register-header p {
+            color: #666;
+            font-size: 13.5px;
+            margin: 0;
+        }
+
+    /* ====== Form ====== */
+    .register-form .form-group {
+        margin-bottom: 14px;
+    }
+
+    input {
+        max-width: 320px;
+    }
+
+    .register-form label {
+        display: block;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 5px;
+        font-size: 13.5px;
+    }
+
+    .register-form .form-control {
+        width: 100%;
+        border: 1px solid #d7ebf2;
+        border-radius: 8px;
+        padding: 8px 10px;
+        font-size: 13.5px;
+        transition: all 0.25s ease;
+        box-sizing: border-box;
+        line-height: 1.4;
+    }
+
+        .register-form .form-control:focus {
+            border-color: #00b7c7;
+            box-shadow: 0 0 0 3px rgba(0, 183, 199, 0.15);
+            outline: none;
+        }
+
+    /* ====== Nút đăng ký ====== */
+    .btn-register {
+        background-color: #00b7c7;
+        color: #fff;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        padding: 9px 20px;
+        font-size: 14px;
+        width: 100%;
+        margin-top: 10px;
+        transition: all 0.3s ease;
+    }
+
+        .btn-register:hover {
+            background-color: #0099a9;
+        }
+
+    /* ====== Link đăng nhập ====== */
+    .login-link {
+        margin-top: 16px;
+        color: #555;
+        text-align: center;
+        font-size: 13.5px;
+    }
+
+        .login-link a {
+            color: #00a6b3;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+            .login-link a:hover {
+                text-decoration: underline;
+            }
+
+    /* ====== Thông báo thành công ====== */
+    .alert-success {
+        background-color: #e6f9f7;
+        border: 1px solid #b2e5e0;
+        color: #007c7b;
+        border-radius: 6px;
+        font-size: 13.5px;
+        padding: 10px;
+        margin-top: 15px;
+    }
+
+    /* ====== Hiển thị mật khẩu ====== */
+    .password-wrapper {
+        position: relative;
+    }
+
+    .toggle-password {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #999;
+        font-size: 15px;
+        transition: color 0.2s;
+    }
+
+        .toggle-password:hover {
+            color: #00b7c7;
+        }
+
+    /* ====== Responsive nhỏ ====== */
+    @@media (max-width: 576px) {
+        .register-card {
+            padding: 24px 18px;
+            max-width: 90%;
+        }
+
+        .register-header h2 {
+            font-size: 18px;
+        }
+    }
+</style>
+
+@if (ViewBag.SuccessRegister != null)
+{
+    <div class="alert alert-success text-center" style="font-weight: bold">
+        @ViewBag.SuccessRegister
+    </div>
+}
+
+<div class="register-container">
+    <div class="register-card">
+        <div class="register-header text-center">
+            <img src="~/Images/other/logo.jpg" alt="H2O Logo" class="register-logo" />
+            <h2>ĐĂNG KÝ TÀI KHOẢN</h2>
+            <p>Tạo tài khoản để trải nghiệm dịch vụ H2O tốt nhất</p>
+        </div>
+
+        @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "register-form" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                @Html.Label("Họ và tên", new { @class = "control-label" })
+                @Html.TextBox("full_name", null, new { @class = "form-control", placeholder = "Nhập họ và tên" })
+            </div>
+
+
+            <div class="form-group">
+                @Html.Label("Email", new { @class = "control-label" })
+                @Html.TextBox("email", null, new { @class = "form-control", placeholder = "Nhập địa chỉ email", type = "email" })
+            </div>
+
+            <div class="form-group">
+                @Html.Label("Số điện thoại", new { @class = "control-label" })
+                @Html.TextBox("phone", null, new { @class = "form-control", placeholder = "Nhập số điện thoại", type="phone"})
+            </div>
+
+            <div class="form-group position-relative">
+                @Html.Label("Mật khẩu", new { @class = "control-label" })
+                <div class="password-wrapper">
+                    @Html.Password("password", null, new { @class = "form-control", placeholder = "Nhập mật khẩu", id = "passwordInput1" })
+                    <span class="toggle-password" onclick="togglePassword('passwordInput1', 'toggleIcon1')">
+                        <i class="fa fa-eye" id="toggleIcon1"></i>
+                    </span>
+                </div>
+            </div>
+
+            <div class="form-group position-relative">
+                @Html.Label("Xác nhận mật khẩu", new { @class = "control-label" })
+                <div class="password-wrapper">
+                    @Html.Password("confirmPassword", null, new { @class = "form-control", placeholder = "Nhập lại mật khẩu", id = "passwordInput2" })
+                    <span class="toggle-password" onclick="togglePassword('passwordInput2', 'toggleIcon2')">
+                        <i class="fa fa-eye" id="toggleIcon2"></i>
+                    </span>
+                </div>
+            </div>
+
+            <div class="form-group text-center">
+                <input type="submit" value="Đăng ký" class="btn btn-register" />
+            </div>
+
+            <div class="login-link text-center">
+                Đã có tài khoản? <a href="@Url.Action("Login", "Account")">Đăng nhập ngay</a>
+            </div>
+
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        }
+
+
+    </div>
+</div>
+
+<script>
+    function togglePassword(inputId, iconId) {
+        const input = document.getElementById(inputId);
+        const icon = document.getElementById(iconId);
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+        } else {
+            input.type = "password";
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+        }
+    }
+</script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">

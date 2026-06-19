@@ -1,0 +1,40 @@
+@{
+    ViewBag.Title = "Xuất kho";
+    Layout = "~/Views/Shared/_WarehouseLayout.cshtml";
+}
+
+<h1 class="page-title">Xuất kho</h1>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@using (Html.BeginForm("StockExport", "Warehouse", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label>Sản phẩm</label>
+        @Html.DropDownList("product_id", (SelectList)ViewBag.Products, "Chọn sản phẩm", new { @class = "form-control", required = "required" })
+    </div>
+
+    <div class="form-group">
+        <label>Kho</label>
+        @Html.DropDownList("warehouse_id", (SelectList)ViewBag.Warehouses, "Chọn kho", new { @class = "form-control", required = "required" })
+    </div>
+
+    <div class="form-group">
+        <label>Số lượng</label>
+        <input type="number" name="quantity" class="form-control" min="1" required />
+    </div>
+
+    <div class="form-group">
+        <label>Ghi chú</label>
+        <textarea name="note" class="form-control" rows="3"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Xuất kho</button>
+    <a href="@Url.Action("StockView", "Warehouse")" class="btn btn-secondary">Quay lại</a>
+}
+

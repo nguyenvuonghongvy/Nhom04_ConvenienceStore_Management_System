@@ -1,0 +1,89 @@
+﻿/* admin-employees.css */
+
+/* ===========================
+   Bảng Employees
+=========================== */
+#employeesTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+    #employeesTable th,
+    #employeesTable td {
+        padding: 10px;
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    #employeesTable th {
+        color: white;
+        background-color: #00b7c7; /* xanh chủ đạo */
+    }
+
+    #employeesTable tbody tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+    #employeesTable tbody tr:hover {
+        background-color: #d1f0f7;
+    }
+
+.btn-sm {
+    padding: 2px 8px;
+    font-size: 0.8rem;
+}
+
+/* ===========================
+   Modal chung sửa lỗi lệch
+=========================== */
+.modal-edit,
+.modal-delete {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5); /* nền mờ */
+    z-index: 1000;
+    display: flex;
+    justify-content: center; /* căn giữa ngang */
+    align-items: center; /* căn giữa dọc */
+    padding: 10px; /* tránh bị tràn ra ngoài màn hình */
+}
+
+.modal-content-edit,
+.modal-content-delete {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 450px;
+    max-width: 100%; /* responsive trên màn hình nhỏ */
+    box-sizing: border-box;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+    /* Chỉnh nội dung form bên trong modal */
+    .modal-content-edit .form-group,
+    .modal-content-delete .form-group {
+        margin-bottom: 12px; /* khoảng cách đều giữa các input */
+    }
+
+    .modal-content-edit input,
+    .modal-content-edit select,
+    .modal-content-delete input {
+        width: 100%;
+        padding: 6px 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+
+    /* Button căn đều và không bị lệch */
+    .modal-content-edit .btn,
+    .modal-content-delete .btn {
+        display: inline-block;
+        margin-right: 5px;
+    }
+

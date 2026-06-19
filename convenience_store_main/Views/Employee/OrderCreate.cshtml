@@ -1,0 +1,472 @@
+﻿@{
+    ViewBag.Title = "Bán hàng (POS)";
+    Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+
+    var productList = ViewBag.ProductList as List<convenience_store_main.Models.product>;
+    var stores = ViewBag.Stores as List<convenience_store_main.Models.store>;
+    bool canDiscount = ViewBag.CanDiscount ?? false;
+}
+
+<style>
+    /* CSS CŨ */
+    .pos-container {
+        height: calc(100vh - 110px);
+        min-height: 550px;
+    }
+
+    .full-height-card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        border: none;
+        box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+    }
+
+    .scrollable-body {
+        flex-grow: 1;
+        overflow-y: auto;
+        background-color: #f8f9fa;
+    }
+
+    .search-bar-custom {
+        display: flex;
+        align-items: stretch;
+        border: 2px solid #17a2b8;
+        border-radius: 5px;
+        overflow: hidden;
+        height: 42px;
+        background: white;
+    }
+
+    .search-icon-box {
+        background-color: #17a2b8;
+        color: white;
+        width: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+    }
+
+    .search-input-field {
+        border: none !important;
+        box-shadow: none !important;
+        flex-grow: 1;
+        padding-left: 15px;
+        font-size: 1rem;
+    }
+
+    .product-card {
+        cursor: pointer;
+        transition: all 0.2s;
+        border: 1px solid #e3e6f0;
+        overflow: hidden;
+        background: white;
+        border-radius: 5px;
+    }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(23, 162, 184, 0.25);
+            border-color: #17a2b8;
+        }
+
+    .product-img-container {
+        height: 110px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: white;
+        border-bottom: 1px solid #f8f9fa;
+        padding: 5px;
+    }
+
+    .product-img {
+        max-height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+    }
+
+    .pos-label {
+        font-size: 0.85rem;
+        font-weight: bold;
+        color: #555;
+        margin-bottom: 2px;
+    }
+
+    .pos-input {
+        font-size: 0.9rem;
+        height: 35px;
+    }
+
+    .input-group-append .btn-check {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        background-color: #17a2b8;
+        color: white;
+        border: 1px solid #17a2b8;
+    }
+
+        .input-group-append .btn-check:hover {
+            background-color: #138496;
+        }
+
+    /* CSS MỚI CHO PHẦN ĐIỂM */
+    .customer-info-box {
+        background-color: #e9f7ef;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        color: #28a745;
+        margin-top: 5px;
+        display: none;
+    }
+
+    .points-area {
+        display: none;
+        margin-top: 5px;
+        font-size: 0.9rem;
+        color: #d63384;
+        font-weight: bold;
+    }
+
+    .custom-control-label {
+        cursor: pointer;
+        user-select: none;
+    }
+
+    #discountInput {
+        border: 2px solid #17a2b8 !important;
+        font-weight: bold;
+        color: #17a2b8;
+        height: 40px;
+    }
+</style>
+
+<div class="row pos-container">
+    <div class="col-md-7 h-100 pb-2">
+        <div class="card full-height-card">
+            <div class="card-header py-3 bg-white border-bottom-0">
+                <div class="search-bar-custom">
+                    <div class="search-icon-box"><i class="fas fa-search"></i></div>
+                    <input type="text" id="searchProduct" class="form-control search-input-field" placeholder="Nhập tên hoặc mã sản phẩm..." autocomplete="off">
+                </div>
+            </div>
+            <div class="card-body scrollable-body p-3">
+                <div class="row" id="productGrid">
+                    @if (productList != null)
+                    {
+                        foreach (var p in productList)
+                        {
+                            <div class="col-md-4 col-sm-6 mb-3 product-item" data-name="@p.tag.ToLower()" data-code="@p.code_product">
+                                <div class="card product-card h-100" onclick="addToCart(@p.id, '@p.tag', @p.sale_price)">
+                                    <div class="product-img-container">
+                                        @if (!string.IsNullOrEmpty(p.image))
+                                        {
+                                            <img src="@Url.Content( p.image)" class="product-img" alt="@p.tag" onerror="this.src='https://via.placeholder.com/150?text=No+Img';" />
+                                        }
+                                        else
+                                        { <div class="text-muted small text-center"><i class="fas fa-camera fa-2x mb-1"></i><br>No Image</div>}
+                                    </div>
+                                    <div class="card-body p-2 text-center">
+                                        <h6 class="font-weight-bold text-dark text-truncate mb-1" title="@p.tag">@p.tag</h6>
+                                        <div class="text-danger font-weight-bold">@string.Format("{0:N0}", p.sale_price)</div>
+                                        <small class="text-muted">SKU: @p.sku</small>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-5 h-100 pb-2">
+        <div class="card full-height-card">
+            <div class="card-header bg-info text-white py-3">
+                <h5 class="m-0 font-weight-bold"><i class="fas fa-shopping-cart mr-2"></i>Hóa đơn</h5>
+            </div>
+
+            <div class="card-body scrollable-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="bg-white text-muted small text-uppercase sticky-top" style="z-index: 5; box-shadow: 0 2px 2px rgba(0,0,0,0.05);">
+                            <tr>
+                                <th class="pl-3">Sản phẩm</th>
+                                <th style="width:65px" class="text-center">SL</th>
+                                <th class="text-right">Thành tiền</th>
+                                <th style="width:60px" class="text-center">Xóa</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cartBody" class="bg-white"></tbody>
+                    </table>
+                    <div id="emptyCartMessage" class="text-center text-muted mt-5 pt-5" style="display:none;">
+                        <i class="fas fa-shopping-basket fa-3x mb-3 text-gray-300"></i><p>Giỏ hàng đang trống</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white border-top p-3" style="background-color: #fcfcfc;">
+                <div class="row">
+                    <div class="col-6 mb-2">
+                        <label class="pos-label">Cửa hàng</label>
+                        <select id="storeSelect" class="form-control pos-input">
+                            @if (stores != null)
+                            {
+                                foreach (var s in stores)
+                                {
+                                    <option value="@s.id">@s.tag</option>
+}
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-6 mb-2">
+                        <label class="pos-label">Thanh toán</label>
+                        <select id="paymentMethod" class="form-control pos-input">
+                            <option value="Tien mat">Tiền mặt</option>
+                            <option value="Chuyen khoan">Chuyển khoản</option>
+                            <option value="The">Thẻ ATM/Visa</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="pos-label">Khách hàng (SĐT)</label>
+                        <div class="input-group">
+                            <input type="text" id="custPhone" class="form-control pos-input" placeholder="Nhập SĐT khách..." onblur="checkCustomer()">
+                            <div class="input-group-append">
+                                <button class="btn btn-check" type="button" onclick="checkCustomer()" title="Kiểm tra"><i class="fas fa-search"></i> Check</button>
+                            </div>
+                        </div>
+                        <div id="custNameDisplay" class="customer-info-box">
+                            <i class="fas fa-user-check"></i> <span id="custNameText"></span>
+                        </div>
+
+                        <div id="pointsArea" class="points-area">
+                            <div class="custom-control custom-checkbox mt-1">
+                                <input type="checkbox" class="custom-control-input" id="usePointsCheck" onchange="calculateTotal()">
+                                <label class="custom-control-label" for="usePointsCheck">
+                                    Dùng điểm tích lũy: <span id="pointsValue">0</span> điểm
+                                    <small class="text-muted">(1 điểm = 1.000đ)</small>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer bg-white border-top p-3">
+                <div class="d-flex justify-content-between mb-2 text-muted small">
+                    <span>Tạm tính:</span><span id="subTotal" class="font-weight-bold text-dark">0</span>
+                </div>
+
+                <div id="pointDiscountRow" class="d-flex justify-content-between mb-2 text-muted small" style="display:none !important; color: #28a745 !important;">
+                    <span>Trừ điểm:</span><span id="pointDiscountValue" class="font-weight-bold">-0</span>
+                </div>
+
+                <div class="input-group mb-3">
+                    <div class="input-group-prepend"><span class="input-group-text bg-light border-0">Giảm giá khác:</span></div>
+                    @if (canDiscount)
+                    {
+                        <input type="number" id="discountInput" class="form-control text-right" placeholder="0" onchange="calculateTotal()">
+                    }
+                    else
+                    {
+                        <input type="number" class="form-control text-right bg-light" value="0" disabled>
+                    }
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-3 p-2 bg-light rounded">
+                    <span class="h5 mb-0 font-weight-bold text-dark">TỔNG CỘNG:</span>
+                    <span class="h3 mb-0 font-weight-bold text-danger" id="grandTotal">0</span>
+                </div>
+                <button class="btn btn-info btn-lg btn-block font-weight-bold text-uppercase shadow-sm" onclick="checkout()" style="background-color: #17a2b8; border: none;">
+                    Thanh toán ngay
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var cart = [];
+    var currentCustPoints = 0; // Biến lưu điểm khách hàng hiện tại
+
+    function addToCart(id, name, price) {
+        var existing = cart.find(x => x.id === id);
+        if (existing) { existing.qty++; }
+        else { cart.push({ id: id, name: name, price: price, qty: 1 }); }
+        renderCart();
+    }
+
+    function renderCart() {
+        var tbody = document.getElementById("cartBody");
+        var emptyMsg = document.getElementById("emptyCartMessage");
+        tbody.innerHTML = "";
+        var subTotal = 0;
+
+        if(cart.length === 0) {
+            emptyMsg.style.display = "block";
+        } else {
+            emptyMsg.style.display = "none";
+            cart.forEach((item, index) => {
+                var lineTotal = item.price * item.qty;
+                subTotal += lineTotal;
+                var row = `<tr>
+                    <td class="align-middle font-weight-bold text-dark pl-3 text-truncate" style="max-width: 150px;" title="${item.name}">${item.name}</td>
+                    <td><input type="number" class="form-control form-control-sm text-center font-weight-bold" value="${item.qty}" min="1" onchange="updateQty(${index}, this.value)"></td>
+                    <td class="text-right align-middle text-dark">${lineTotal.toLocaleString()}</td>
+                    <td class="text-center align-middle">
+                        <button class="btn btn-sm btn-danger shadow-sm" onclick="removeItem(${index})"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+        document.getElementById("subTotal").innerText = subTotal.toLocaleString();
+        calculateTotal();
+    }
+
+    function updateQty(index, val) { if(val < 1) val = 1; cart[index].qty = parseInt(val); renderCart(); }
+    function removeItem(index) { cart.splice(index, 1); renderCart(); }
+
+    // --- TÍNH TỔNG TIỀN (Gồm cả điểm) ---
+    function calculateTotal() {
+        var subTotal = parseInt(document.getElementById("subTotal").innerText.replace(/\D/g, '')) || 0;
+        var discountInput = document.getElementById("discountInput");
+        var manualDiscount = discountInput ? (parseInt(discountInput.value) || 0) : 0;
+
+        // Tính giảm giá từ điểm
+        var pointDiscount = 0;
+        var usePoints = document.getElementById("usePointsCheck").checked;
+
+        if (usePoints && currentCustPoints > 0) {
+            // Quy đổi 1 điểm = 1000đ
+            // Không được trừ quá số tiền tạm tính - giảm giá thủ công
+            var maxPointValue = currentCustPoints * 1000;
+            var remainAmount = subTotal - manualDiscount;
+
+            if (remainAmount > 0) {
+                pointDiscount = Math.min(maxPointValue, remainAmount);
+            }
+        }
+
+        // Hiển thị dòng giảm giá điểm
+        var pointRow = document.getElementById("pointDiscountRow");
+        if (pointDiscount > 0) {
+            pointRow.style.setProperty("display", "flex", "important");
+            document.getElementById("pointDiscountValue").innerText = "-" + pointDiscount.toLocaleString();
+        } else {
+            pointRow.style.setProperty("display", "none", "important");
+        }
+
+        var grandTotal = subTotal - manualDiscount - pointDiscount;
+        if(grandTotal < 0) grandTotal = 0;
+        document.getElementById("grandTotal").innerText = grandTotal.toLocaleString();
+    }
+
+    // --- CHECK KHÁCH HÀNG & LẤY ĐIỂM ---
+    function checkCustomer() {
+        var phone = document.getElementById("custPhone").value;
+        var displayBox = document.getElementById("custNameDisplay");
+        var nameText = document.getElementById("custNameText");
+        var pointsArea = document.getElementById("pointsArea");
+
+        // Reset checkbox điểm
+        document.getElementById("usePointsCheck").checked = false;
+        currentCustPoints = 0;
+        pointsArea.style.display = "none";
+
+        if(phone.length < 9) {
+            displayBox.style.display = "none";
+            calculateTotal(); // Tính lại tiền
+            return;
+        }
+
+        fetch('@Url.Action("CheckCustomer", "Employee")', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ phone: phone })
+        })
+        .then(res => res.json())
+        .then(data => {
+            displayBox.style.display = "block";
+            if(data.found) {
+                displayBox.style.backgroundColor = "#e9f7ef";
+                displayBox.style.color = "#28a745";
+                nameText.innerText = "KH: " + data.name;
+
+                // Hiển thị điểm tích lũy
+                currentCustPoints = data.points;
+                document.getElementById("pointsValue").innerText = currentCustPoints;
+                if(currentCustPoints > 0) {
+                    pointsArea.style.display = "block";
+                }
+            } else {
+                displayBox.style.backgroundColor = "#fff3cd";
+                displayBox.style.color = "#856404";
+                nameText.innerText = "Khách lẻ (Chưa ĐK)";
+            }
+            calculateTotal();
+        });
+    }
+
+    document.getElementById("searchProduct").addEventListener("keyup", function() {
+        var value = this.value.toLowerCase();
+        var items = document.querySelectorAll(".product-item");
+        items.forEach(function(item) {
+            var name = item.getAttribute("data-name");
+            var code = item.getAttribute("data-code");
+            if (name.includes(value) || (code && code.toLowerCase().includes(value))) { item.style.display = "block"; }
+            else { item.style.display = "none"; }
+        });
+    });
+
+    function checkout() {
+        if(cart.length === 0) { alert("Giỏ hàng trống!"); return; }
+        if(!confirm("Xác nhận thanh toán đơn hàng này?")) return;
+
+        var subTotal = parseInt(document.getElementById("subTotal").innerText.replace(/\D/g, '')) || 0;
+        var discountInput = document.getElementById("discountInput");
+        var manualDiscount = discountInput ? (parseInt(discountInput.value) || 0) : 0;
+        var grandTotal = parseInt(document.getElementById("grandTotal").innerText.replace(/\D/g, '')) || 0;
+
+        var storeId = document.getElementById("storeSelect") ? document.getElementById("storeSelect").value : 0;
+        var payment = document.getElementById("paymentMethod").value;
+        var custPhone = document.getElementById("custPhone").value;
+        var usePoints = document.getElementById("usePointsCheck").checked;
+
+        var orderData = {
+            SubTotal: subTotal,
+            Discount: manualDiscount, // Gửi giảm giá thủ công
+            Total: grandTotal, // Tổng tiền cuối cùng
+            StoreId: storeId,
+            PaymentMethod: payment,
+            CustomerPhone: custPhone,
+            UsePoints: usePoints, // Gửi cờ dùng điểm
+            Items: cart.map(c => ({ ProductId: c.id, Quantity: c.qty, Price: c.price, LineTotal: c.qty * c.price }))
+        };
+
+        fetch('@Url.Action("SaveOrder", "Employee")', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(orderData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert("Thanh toán thành công! Mã đơn: " + data.orderId);
+                cart = []; renderCart();
+                if(document.getElementById("discountInput")) document.getElementById("discountInput").value = "";
+                document.getElementById("custPhone").value = "";
+                document.getElementById("custNameDisplay").style.display = "none";
+                document.getElementById("pointsArea").style.display = "none";
+                document.getElementById("usePointsCheck").checked = false;
+            } else {
+                alert("Lỗi: " + data.message);
+            }
+        })
+        .catch(error => { console.error('Error:', error); alert("Có lỗi xảy ra khi kết nối server."); });
+    }
+</script>

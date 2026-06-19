@@ -1,0 +1,154 @@
+﻿:root {
+    --main-color: #00b7c7;
+    --main-color-hover: #0099a8;
+}
+
+.pagination {
+    justify-content: center;
+    display: flex;
+    padding-left: 0;
+    list-style: none;
+}
+
+.page-item {
+    margin: 0 2px;
+}
+
+    .page-item a, .page-item span {
+        position: relative;
+        display: block;
+        padding: 0.5rem 0.75rem;
+        color: #00b7c7;
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        text-decoration: none;
+        border-radius: 4px;
+    }
+
+    .page-item.active span {
+        z-index: 1;
+        color: #fff;
+        background-color: #00b7c7;
+        border-color: #00b7c7;
+    }
+
+    .page-item a:hover {
+        background-color: #e9ecef;
+    }
+.filter-box {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    margin-bottom: 20px;
+}
+
+.page-title {
+    color: var(--main-color);
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-align: center;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--main-color);
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+.title-container {
+    text-align: center;
+}
+
+.text-theme {
+    color: var(--main-color) !important;
+}
+
+.btn-theme {
+    background-color: var(--main-color);
+    border-color: var(--main-color);
+    color: white;
+    transition: all 0.3s;
+}
+
+    .btn-theme:hover {
+        background-color: var(--main-color-hover);
+        border-color: var(--main-color-hover);
+        color: white;
+    }
+
+.btn-outline-theme {
+    color: var(--main-color);
+    border-color: var(--main-color);
+    background-color: transparent;
+    transition: all 0.3s;
+}
+
+    .btn-outline-theme:hover {
+        background-color: var(--main-color);
+        color: white;
+    }
+
+.table-hover tbody tr:hover {
+    background-color: #f9fbfc;
+}
+
+.table-header-theme {
+    background-color: #e6fcfd;
+    color: #333;
+    border-bottom: 2px solid var(--main-color);
+}
+
+.badge-status {
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.bg-success-custom {
+    background-color: #00b7c7;
+    color: white;
+    box-shadow: 0 2px 4px rgba(40, 167, 69, 0.2);
+}
+
+.bg-warning-custom {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.pagination-container {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.pagination {
+    display: inline-flex;
+    padding-left: 0;
+    list-style: none;
+    border-radius: 0.25rem;
+}
+
+    .pagination > li > a, .pagination > li > span {
+        position: relative;
+        display: block;
+        padding: 0.5rem 0.75rem;
+        margin-left: -1px;
+        line-height: 1.25;
+        color: var(--main-color);
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        text-decoration: none;
+    }
+
+    .pagination > .active > a, .pagination > .active > span {
+        z-index: 1;
+        color: #fff;
+        background-color: var(--main-color);
+        border-color: var(--main-color);
+    }
+
+    .pagination > li > a:hover {
+        color: var(--main-color-hover);
+        background-color: #e6fcfd;
+        border-color: #dee2e6;
+    }

@@ -1,0 +1,66 @@
+﻿@model convenience_store_main.Models.employee
+
+@{
+    ViewBag.Title = "Tạo nhân viên";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<link href="~/Content/create-customer.css" rel="stylesheet" />
+
+@using (Html.BeginForm("AddEmployee", "Admin", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <div class="row g-3">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <!-- Họ tên nhân viên -->
+        <div class="col-md-6 mb-3">
+            <strong>@Html.LabelFor(m => m.full_name, "Họ tên nhân viên", htmlAttributes: new { @class = "form-label" })</strong>
+            @Html.EditorFor(m => m.full_name, new { htmlAttributes = new { @class = "form-control", placeholder = "Nhập họ tên nhân viên" } })
+            @Html.ValidationMessageFor(m => m.full_name, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Email -->
+        <div class="col-md-6 mb-3">
+            <strong>@Html.LabelFor(m => m.email, "Email", htmlAttributes: new { @class = "form-label" })</strong>
+            @Html.EditorFor(m => m.email, new { htmlAttributes = new { @class = "form-control", placeholder = "Nhập email" } })
+            @Html.ValidationMessageFor(m => m.email, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Số điện thoại -->
+        <div class="col-md-6 mb-3">
+            <strong>@Html.LabelFor(m => m.phone, "Số điện thoại", htmlAttributes: new { @class = "form-label" })</strong>
+            @Html.EditorFor(m => m.phone, new { htmlAttributes = new { @class = "form-control", placeholder = "Nhập số điện thoại" } })
+            @Html.ValidationMessageFor(m => m.phone, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Mật khẩu -->
+        <div class="col-md-6 mb-3">
+            <strong>@Html.Label("password", "Mật khẩu tài khoản", htmlAttributes: new { @class = "form-label" })</strong>
+            <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu" />
+        </div>
+
+        <!-- Xác nhận mật khẩu -->
+        <div class="col-md-6 mb-3">
+            <strong>@Html.Label("confirmPassword", "Xác nhận mật khẩu", htmlAttributes: new { @class = "form-label" })</strong>
+            <input type="password" name="confirmPassword" class="form-control" placeholder="Nhập lại mật khẩu" />
+        </div>
+
+        <!-- Role -->
+        <div class="col-md-6 mb-3">
+            <strong>@Html.Label("role", "Chọn quyền", htmlAttributes: new { @class = "form-label" })</strong>
+            <select name="role" class="form-select">
+                <option value="Admin">Admin</option>
+                <option value="Cashier">Cashier</option>
+                <option value="Warehouse">Warehouse</option>
+                <option value="Employee" selected>Employee</option>
+            </select>
+        </div>
+
+        <!-- Submit -->
+        <div class="col-12 mt-4">
+            <button type="submit" class="btn btn-primary" style="background-color:#00b7c7; border:none;">Tạo nhân viên</button>
+            <a href="@Url.Action("Employees", "Admin")" class="btn btn-secondary ms-2">Quay lại</a>
+        </div>
+    </div>
+}

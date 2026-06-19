@@ -1,0 +1,85 @@
+﻿@model convenience_store_main.Models.employee
+
+@{
+    ViewBag.Title = "Thêm nhân viên";
+    Layout = "~/Views/Shared/_ManagerLayout.cshtml";
+}
+
+<style>
+    .btn-cyan-outline {
+        color: #17a2b8;
+        border: 1px solid #17a2b8;
+        background-color: white;
+        font-weight: 500;
+        transition: 0.2s;
+    }
+
+        .btn-cyan-outline:hover {
+            background-color: #17a2b8;
+            color: white;
+            text-decoration: none;
+        }
+</style>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 bg-white">
+        <h6 class="m-0 font-weight-bold text-primary">Thêm nhân viên mới</h6>
+    </div>
+    <div class="card-body">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="font-weight-bold">Họ và tên <span class="text-danger">*</span></label>
+                            @Html.EditorFor(model => model.full_name, new { htmlAttributes = new { @class = "form-control", required = "required" } })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="font-weight-bold">Số điện thoại</label>
+                            @Html.EditorFor(model => model.phone, new { htmlAttributes = new { @class = "form-control" } })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="font-weight-bold">Email</label>
+                            @Html.EditorFor(model => model.email, new { htmlAttributes = new { @class = "form-control", type = "email" } })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="font-weight-bold">Lương cơ bản</label>
+                            @Html.EditorFor(model => model.salary, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="font-weight-bold">Ngày vào làm</label>
+                            <input type="date" name="hire_date" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                        </div>
+                    </div>
+                </div>
+
+                <hr />
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success px-4">
+                        <i class="fas fa-save"></i> Lưu lại
+                    </button>
+                    <a href="@Url.Action("EmployeeList")" class="btn btn-secondary px-4 ml-2">Hủy bỏ</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>

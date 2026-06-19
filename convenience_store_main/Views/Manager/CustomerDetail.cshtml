@@ -1,0 +1,50 @@
+﻿@model convenience_store_main.Models.customer
+
+@{
+    ViewBag.Title = "Chi tiết Khách hàng";
+    Layout = "~/Views/Shared/_ManagerLayout.cshtml";
+}
+
+<style>
+    .btn-cyan-outline {
+        color: #17a2b8;
+        border: 1px solid #17a2b8;
+        background-color: white;
+        padding: 6px 20px;
+        transition: 0.2s;
+    }
+
+        .btn-cyan-outline:hover {
+            background-color: #17a2b8;
+            color: white;
+            text-decoration: none;
+        }
+</style>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 bg-white">
+        <h6 class="m-0 font-weight-bold text-info">Hồ sơ khách hàng: @Model.full_name</h6>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <table class="table table-borderless">
+                    <tr><td class="font-weight-bold w-25">Mã KH:</td><td>@Model.code_customers</td></tr>
+                    <tr><td class="font-weight-bold">Họ tên:</td><td>@Model.full_name</td></tr>
+                    <tr><td class="font-weight-bold">SĐT:</td><td>@(Model.phone ?? "---")</td></tr>
+                    <tr><td class="font-weight-bold">Email:</td><td>@(Model.email ?? "---")</td></tr>
+                </table>
+            </div>
+            <div class="col-md-6">
+                <table class="table table-borderless">
+                    <tr><td class="font-weight-bold w-25">Địa chỉ:</td><td>@(Model.address ?? "---")</td></tr>
+                    <tr><td class="font-weight-bold">Ngày tạo:</td><td>@(Model.created_at.HasValue ? Model.created_at.Value.ToString("dd/MM/yyyy") : "")</td></tr>
+                    <tr><td class="font-weight-bold">Điểm tích lũy:</td><td class="text-success font-weight-bold">@Model.loyalty_points</td></tr>
+                    <tr><td class="font-weight-bold">Hạng:</td><td><span class="badge badge-primary">@Model.tier</span></td></tr>
+                </table>
+            </div>
+        </div>
+        <hr />
+        <a href="@Url.Action("CustomerList")" class="btn btn-cyan-outline"><i class="fas fa-arrow-left"></i> Quay lại</a>
+    </div>
+</div>

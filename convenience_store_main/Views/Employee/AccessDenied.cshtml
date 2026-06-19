@@ -1,0 +1,22 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Không có quyền truy cập</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="alert alert-danger">
+            <h2>Không có quyền truy cập</h2>
+            <p>Bạn không có quyền truy cập trang này. Vui lòng đăng nhập với tài khoản Nhân viên.</p>
+            <a href="@Url.Action("Login", "Employee")" class="btn btn-primary">Đăng nhập</a>
+        </div>
+    </div>
+</body>
+</html>
+
